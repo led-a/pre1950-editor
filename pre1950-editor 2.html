@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本鉄道・戦前路線変遷データ編集ノート (1872–1949)</title>
+  <!-- Leaflet CSS (Primary: unpkg, Fallback handled by JS) -->
+  <link
+    id="leafletCss"
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin="anonymous"
+    onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';"
+  />
+  <style>
+    :root {
+      /* Beige Notebook Theme Palette */
+      --bg-desk: #ebe3d5;
+      --bg-paper: #fcf9f2;
+      --bg-paper-alt: #f6f0e4;
+      --bg-ruled: #f3ecde;
+      --notebook-spine: #5c4938;
+      --notebook-cover: #3e3127;
+      --notebook-gold: #e6c78c;
+      --border-paper: #d2c5b0;
+      --border-strong: #b5a48b;
+      --rule-line: rgba(145, 126, 98, 0.22);
+
+      /* Fountain Pen Ink Colors */
+      --ink-main: #2b231d;
+      --ink-muted: #66584b;
+      --ink-blue: #24527a;
+      --ink-blue-hover: #1a3d5c;
+      --ink-blue-light: #e8f0f7;
+      --ink-green: #2b6649;
+      --ink-green-hover: #1f4d36;
+      --ink-green-light: #e6f2ec;
+      --ink-red: #b23a2c;
+      --ink-red-hover: #8f2c20;
+      --ink-red-light: #faeae8;
+      --ink-amber: #b4651e;
+      --ink-amber-light: #fbf1e4;
+      --ink-purple: #644185;
+      --ink-purple-hover: #4e3169;
+
+      --shadow-paper: 0 3px 10px rgba(62, 49, 39, 0.10), 0 1px 2px rgba(62, 49, 39, 0.08);
+      --shadow-btn: 0 2px 0 rgba(62, 49, 39, 0.18);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-desk);
+      background-image:
+        radial-gradient(rgba(92, 73, 56, 0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--ink-main);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    /* Notebook Cover Header */
+    .app-header {
+      background: linear-gradient(180deg, #47382c 0%, var(--notebook-cover) 100%);
+      color: #fcf9f2;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 4px solid #8c6d46;
+      box-shadow: 0 4px 14px rgba(43, 35, 29, 0.25);
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: 0.03em;
+      color: #fdfaf3;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-badge {
+      background: rgba(252, 249, 242, 0.14);
+      color: var(--notebook-gold);
+      border: 1px solid rgba(230, 199, 140, 0.45);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Large, Tactile Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: #fffdf9;
+      color: var(--ink-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: var(--shadow-btn);
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f5efe2;
+      border-color: #8c7a61;
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Secondary / Compact-but-tall Buttons */
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+    }
+
+    /* Extra Large Primary Action Buttons */
+    .btn-lg {
+      min-height: 50px;
+      padding: 12px 22px;
+      font-size: 15.5px;
+    }
+
+    .btn-primary {
+      background: var(--ink-blue);
+      border-color: #193b59;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--ink-blue-hover);
+      border-color: #122b42;
+    }
+
+    .btn-success {
+      background: var(--ink-green);
+      border-color: #1c4732;
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--ink-green-hover);
+      border-color: #143625;
+    }
+
+    .btn-danger {
+      background: #fffaf9;
+      border-color: #d98c82;
+      color: var(--ink-red);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--ink-red-light);
+      border-color: var(--ink-red);
+    }
+
+    .btn-purple {
+      background: var(--ink-purple);
+      border-color: #492d63;
+      color: #ffffff;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: var(--ink-purple-hover);
+    }
+
+    .btn-cover {
+      background: #594738;
+      border-color: #8c7258;
+      color: #fcf9f2;
+    }
+
+    .btn-cover:hover:not(:disabled) {
+      background: #6e5846;
+      border-color: #b59776;
+    }
+
+    .btn.active-mode {
+      background: var(--ink-blue);
+      border-color: #16334d;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(36, 82, 122, 0.28);
+    }
+
+    /* Mobile Tab Navigation */
+    .mobile-tabs {
+      display: none;
+      background: var(--bg-paper-alt);
+      border-bottom: 2px solid var(--border-paper);
+      padding: 8px;
+      gap: 8px;
+    }
+
+    .mobile-tab-btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 10px 8px;
+      border: 2px solid var(--border-paper);
+      border-radius: 8px;
+      background: var(--bg-paper);
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--ink-blue);
+      color: #ffffff;
+      border-color: #193b59;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1760px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(440px, 1.25fr) minmax(400px, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Notebook Page Panel */
+    .panel {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-paper);
+      border-left: 8px solid #8c6d46; /* Notebook binding edge */
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      background: var(--bg-paper-alt);
+      border-bottom: 2px dashed var(--border-paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Map Section */
+    .map-toolbar {
+      padding: 10px 14px;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border-paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding-right: 10px;
+      border-right: 1px dashed var(--border-strong);
+    }
+
+    .toolbar-group:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .map-container-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #map {
+      width: 100%;
+      flex: 1;
+      min-height: 530px;
+      z-index: 1;
+      background: #e5dec9;
+    }
+
+    .map-fallback-notice {
+      position: absolute;
+      inset: 16px;
+      z-index: 500;
+      background: rgba(252, 249, 242, 0.96);
+      border: 2px dashed var(--ink-red);
+      border-radius: 10px;
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .map-status-bar {
+      padding: 8px 14px;
+      background: var(--bg-paper-alt);
+      border-top: 1px solid var(--border-paper);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .segment-bar {
+      padding: 8px 14px;
+      background: var(--bg-ruled);
+      border-bottom: 1px solid var(--border-paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .segment-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seg-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background: #fffdf9;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-chip.active {
+      background: var(--ink-blue);
+      color: #ffffff;
+      border-color: #193b59;
+    }
+
+    /* Notebook Ruled Form Section */
+    .form-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      max-height: 740px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-color: var(--bg-paper);
+      background-image: linear-gradient(to bottom, transparent 31px, var(--rule-line) 32px);
+      background-size: 100% 32px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .req-badge {
+      background: var(--ink-red-light);
+      color: var(--ink-red);
+      border: 1px solid #e0a39b;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+
+    .opt-badge {
+      background: var(--bg-paper-alt);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-paper);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-bottom: 2.5px solid #968368;
+      border-radius: 6px;
+      font-size: 14.5px;
+      color: var(--ink-main);
+      background: rgba(255, 253, 248, 0.94);
+      font-family: inherit;
+    }
+
+    textarea.form-control {
+      min-height: 68px;
+      line-height: 1.55;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--ink-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(36, 82, 122, 0.16);
+    }
+
+    .form-control.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .section-divider {
+      border-top: 2px dashed var(--border-paper);
+      padding-top: 12px;
+      margin-top: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-blue);
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Timeline preview inside form */
+    .route-timeline-box {
+      background: var(--bg-paper-alt);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-top: 5px;
+      background: #fffdf9;
+      border: 1px solid var(--border-paper);
+    }
+
+    .timeline-item.current {
+      border: 2px solid var(--ink-blue);
+      background: var(--ink-blue-light);
+      font-weight: 800;
+    }
+
+    .form-footer {
+      padding: 12px 16px;
+      background: var(--bg-paper-alt);
+      border-top: 2px dashed var(--border-paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Bottom List Section */
+    .list-controls {
+      padding: 12px 16px;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border-paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 480px;
+    }
+
+    table.routes-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    table.routes-table th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-paper-alt);
+      color: var(--ink-main);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 11px 12px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    table.routes-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-paper);
+      vertical-align: middle;
+    }
+
+    table.routes-table tbody tr:hover {
+      background: #f5efe3;
+    }
+
+    table.routes-table tbody tr.selected-row {
+      background: var(--ink-blue-light);
+    }
+
+    .table-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ink-green-light); color: var(--ink-green); border: 1px solid #9ccab3; }
+    .badge-warn { background: var(--ink-amber-light); color: var(--ink-amber); border: 1px solid #e3bd96; }
+    .badge-err { background: var(--ink-red-light); color: var(--ink-red); border: 1px solid #e0a39b; }
+    .badge-info { background: var(--ink-blue-light); color: var(--ink-blue); border: 1px solid #a6c1d9; }
+    .badge-neutral { background: var(--bg-paper-alt); color: var(--ink-muted); border: 1px solid var(--border-strong); }
+
+    /* Validation Banner */
+    .validation-panel {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-strong);
+      border-left: 8px solid var(--ink-amber);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-paper);
+      display: none;
+    }
+
+    .validation-panel.visible {
+      display: block;
+    }
+
+    .val-list {
+      margin: 10px 0 0 0;
+      padding: 0;
+      list-style: none;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .val-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .val-item.error {
+      background: var(--ink-red-light);
+      border: 1.5px solid #e0a39b;
+      color: #822217;
+    }
+
+    .val-item.warning {
+      background: var(--ink-amber-light);
+      border: 1.5px solid #e3bd96;
+      color: #824610;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 35, 29, 0.58);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-strong);
+      border-left: 8px solid #8c6d46;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 30px rgba(43, 35, 29, 0.32);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--bg-paper-alt);
+      border-bottom: 2px dashed var(--border-paper);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background: var(--bg-paper-alt);
+      border-top: 2px dashed var(--border-paper);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .n05-candidate-list {
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      background: #fffdf9;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .n05-item {
+      padding: 11px 14px;
+      border-bottom: 1px dashed var(--border-paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.1s;
+    }
+
+    .n05-item:hover {
+      background: #f6f0e4;
+    }
+
+    .n05-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--notebook-cover);
+      color: #fcf9f2;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 18px rgba(43, 35, 29, 0.3);
+      pointer-events: auto;
+      max-width: 390px;
+      border-left: 6px solid var(--ink-blue);
+      animation: slideIn 0.2s ease-out;
+    }
+
+    .toast.success { border-left-color: #4ade80; }
+    .toast.warning { border-left-color: #fbbf24; }
+    .toast.error { border-left-color: #f87171; }
+
+    @keyframes slideIn {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Custom Leaflet Vertex Handles */
+    .vertex-marker {
+      background: #fffdf9;
+      border: 3.5px solid #c2410c;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+    .vertex-marker.selected-vertex {
+      background: #fde047;
+      border-color: #b91c1c;
+      transform: scale(1.25);
+    }
+    .midpoint-marker {
+      background: rgba(36, 82, 122, 0.85);
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-body {
+        max-height: none;
+      }
+      .map-container-wrap {
+        min-height: 460px;
+      }
+      #map {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .mobile-tabs {
+        display: flex;
+      }
+      .workspace[data-mobile-view="map"] .form-panel,
+      .workspace[data-mobile-view="map"] .list-panel {
+        display: none;
+      }
+      .workspace[data-mobile-view="form"] .map-panel,
+      .workspace[data-mobile-view="form"] .list-panel {
+        display: none;
+      }
+      .workspace[data-mobile-view="list"] .map-panel,
+      .workspace[data-mobile-view="list"] .form-panel {
+        display: none;
+      }
+      .form-grid-2,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .app-title {
+        font-size: 16px;
+      }
+      .btn {
+        min-height: 46px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Notebook Cover Header -->
+  <header class="app-header">
+    <div class="app-title-wrap">
+      <h1 class="app-title">📓 日本鉄道・戦前路線変遷データ編集ノート</h1>
+      <span class="app-badge">1872–1949 / pre1950_routes.geojson</span>
+    </div>
+    <div class="header-actions">
+      <label class="btn btn-cover" title="既存の pre1950_routes.geojson を読み込みます">
+        📂 既存GeoJSON読込
+        <input type="file" id="inputPre1950File" accept=".geojson,.json" hidden />
+      </label>
+      <label class="btn btn-cover" title="N05-25_RailroadSection2.geojson を読み込んで接続候補を作成します">
+        🔗 N05データ読込
+        <input type="file" id="inputN05File" accept=".geojson,.json" hidden />
+      </label>
+      <button type="button" class="btn btn-cover" id="btnValidateAll">
+        ✅ データ検証 (<span id="headerErrorBadge">0</span>)
+      </button>
+      <button type="button" class="btn btn-success btn-lg" id="btnExportGeoJSON">
+        💾 GeoJSON書き出し
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile View Switcher -->
+  <nav class="mobile-tabs" id="mobileTabs">
+    <button type="button" class="mobile-tab-btn active" data-tab="all">すべて表示</button>
+    <button type="button" class="mobile-tab-btn" data-tab="map">🗺️ 地図</button>
+    <button type="button" class="mobile-tab-btn" data-tab="form">📝 編集</button>
+    <button type="button" class="mobile-tab-btn" data-tab="list">📋 一覧 (<span id="mobileCountBadge">0</span>)</button>
+  </nav>
+
+  <main class="workspace" id="workspace" data-mobile-view="all">
+    <!-- Validation Result Panel -->
+    <section class="validation-panel" id="validationPanel">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <strong style="font-size:15px;">🔍 データ検証結果</strong>
+          <span class="badge badge-err" id="valErrorCount">エラー: 0件</span>
+          <span class="badge badge-warn" id="valWarnCount">警告: 0件</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseValidation">✕ 閉じる</button>
+      </div>
+      <p class="help-text" style="margin-top:6px;">
+        項目をクリックすると該当路線の編集画面と地図位置へ移動します。同一routeIdの期間重複は複数線区並存の可能性があるため警告のみ表示します。
+      </p>
+      <ul class="val-list" id="validationList"></ul>
+    </section>
+
+    <!-- Top Split: Left Map / Right Form -->
+    <div class="top-grid">
+      <!-- Left: Map Panel -->
+      <section class="panel map-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">🗺️ 路線地図エディタ</h2>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label style="font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:5px;">
+              表示年:
+              <select id="mapYearMode" class="form-control" style="min-height:38px; padding:4px 8px; font-size:13px; width:auto;">
+                <option value="all">全年表示</option>
+                <option value="year">指定年のみ</option>
+              </select>
+            </label>
+            <input type="number" id="mapFilterYear" class="form-control" min="1872" max="1949" value="1920" style="width:82px; min-height:38px; padding:4px 8px; font-size:13px;" disabled />
+            <select id="baseMapSelect" class="form-control" style="min-height:38px; padding:4px 8px; font-size:13px; width:auto;" title="背景地図切替">
+              <option value="gsi_pale">地理院 淡色地図</option>
+              <option value="gsi_std">地理院 標準地図</option>
+              <option value="osm">OpenStreetMap</option>
+              <option value="gsi_photo">地理院 空中写真</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Drawing & Editing Toolbar -->
+        <div class="map-toolbar">
+          <div class="toolbar-group">
+            <button type="button" class="btn active-mode" id="btnModeDraw" title="地図をクリック・タップして線路の頂点を追加します">
+              ✏️ 線路を描画
+            </button>
+            <button type="button" class="btn" id="btnModeEdit" title="頂点のドラッグ移動・中間点クリックで挿入・右クリックで削除">
+              🔧 頂点編集
+            </button>
+            <button type="button" class="btn" id="btnModeSelect" title="地図上の登録済み路線をクリックして選択します">
+              👆 路線選択
+            </button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btnAddSegment" title="離れ区間や分岐など、同一Feature内に別の線分を追加します（MultiLineString化）">
+              ➕ 線分追加
+            </button>
+            <button type="button" class="btn btn-sm" id="btnUndoVertex" title="直前の頂点操作を取り消します">
+              ↩ 1手戻す
+            </button>
+            <button type="button" class="btn btn-sm" id="btnDeleteSelectedVertex" title="選択中の頂点を削除します">
+              ✖ 選択頂点削除
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" id="btnClearDrawing" title="現在編集中の線路座標をすべてクリアします">
+              🗑️ 描画クリア
+            </button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btnCoordModal" title="GeoJSON座標配列 [経度, 緯度] を直接確認・編集します">
+              📐 座標JSON
+            </button>
+            <button type="button" class="btn btn-sm" id="btnToggleN05Layer" title="選択中のN05接続路線の参考表示を切り替えます" disabled>
+              👁️ N05参考表示: OFF
+            </button>
+          </div>
+        </div>
+
+        <!-- Segment Bar for LineString / MultiLineString -->
+        <div class="segment-bar">
+          <div class="segment-chips" id="segmentChips">
+            <span class="seg-chip active">線分 1 (0点)</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="geomTypeIndicator" class="badge badge-info">LineString</span>
+            <span id="totalPointsIndicator" style="font-weight:800; color:var(--ink-blue);">計 0 頂点</span>
+          </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="map-container-wrap">
+          <div id="map"></div>
+          <div class="map-fallback-notice" id="mapFallbackNotice">
+            <strong style="font-size:16px; color:var(--ink-red);">⚠️ 地図ライブラリまたは地図タイルを読み込めませんでした</strong>
+            <p style="margin:0; max-width:520px; font-size:14px;">
+              GitHubのリポジトリ閲覧画面（<code>github.com/.../blob/...</code>）やオフライン環境では外部スクリプトが制限されます。<br>
+              ファイルをローカルに保存してブラウザで直接開くか、GitHub Pages で公開して開いてください。
+            </p>
+          </div>
+          <div class="map-status-bar">
+            <span id="mapModeHint">【描画モード】地図をクリック/タップして線路を描画します。</span>
+            <span id="cursorCoordDisplay" class="mono" style="font-family:monospace;">経度: ---.----, 緯度: --.----</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Route Attribute Form -->
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">
+            📝 路線台帳・変遷データ編集
+            <span id="editingStateBadge" class="badge badge-info">新規路線作成</span>
+          </h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" id="btnNewRoute" title="フォームを初期化して新規路線を作成します">
+              ＋ 新規作成
+            </button>
+            <button type="button" class="btn btn-sm btn-purple" id="btnCloneTransition" title="現在のrouteId・属性を引き継いで、線路付け替え後の新時期データを作成します">
+              🔀 付け替え次期を作成
+            </button>
+          </div>
+        </div>
+
+        <form id="routeForm" class="form-body" novalidate>
+          <!-- IDs -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="fieldId">
+                <span>データ固有ID (id)</span>
+                <span class="req-badge">必須・一意</span>
+              </label>
+              <div class="input-row">
+                <input type="text" id="fieldId" class="form-control mono" placeholder="例: pre1950-tokaido-1889" required />
+                <button type="button" class="btn btn-sm" id="btnAutoId" title="路線IDと開始年から自動生成">自動生成</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldRouteId">
+                <span>系統路線ID (routeId)</span>
+                <span class="req-badge">必須・変遷共通</span>
+              </label>
+              <input type="text" id="fieldRouteId" class="form-control mono" list="existingRouteIdsList" placeholder="例: tokaido-main" required />
+              <datalist id="existingRouteIdsList"></datalist>
+            </div>
+          </div>
+
+          <!-- Route Name & Operator -->
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="fieldName">
+                <span>当時の路線名 (name)</span>
+                <span class="req-badge">必須</span>
+              </label>
+              <input type="text" id="fieldName" class="form-control" placeholder="例: 東海道本線" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldOperator">
+                <span>当時の運営事業者 (operator)</span>
+                <span class="opt-badge">推奨</span>
+              </label>
+              <input type="text" id="fieldOperator" class="form-control" placeholder="例: 鉄道省 / 日本鉄道" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldOperatorType">
+                <span>事業者種別 (operatorType)</span>
+                <span class="req-badge">必須</span>
+              </label>
+              <select id="fieldOperatorType" class="form-control">
+                <option value="ministry">ministry（官設鉄道・鉄道院・鉄道省・運輸省）</option>
+                <option value="jnr">jnr（日本国有鉄道 ※1949年6月〜）</option>
+                <option value="other">other（私設鉄道・民営・公営・軌道・植民地外）</option>
+                <option value="jr">jr（JR ※参考互換用）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Valid Years & Open/Close Years -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="fieldValidFrom">
+                <span>有効開始年 (validFrom)</span>
+                <span class="req-badge">1872–1949</span>
+              </label>
+              <input type="number" id="fieldValidFrom" class="form-control" min="1872" max="1949" placeholder="例: 1889" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldValidTo">
+                <span>有効終了年 (validTo)</span>
+                <span class="req-badge">1872–1949 (存続は1949)</span>
+              </label>
+              <div class="input-row">
+                <input type="number" id="fieldValidTo" class="form-control" min="1872" max="1949" placeholder="例: 1949" required />
+                <button type="button" class="btn btn-sm" id="btnSet1949" title="1950年まで存続した路線は1949を設定">1949年</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="fieldOpened">
+                <span>開業年 (opened)</span>
+                <span class="opt-badge">任意</span>
+              </label>
+              <input type="number" id="fieldOpened" class="form-control" min="1872" max="1949" placeholder="例: 1889" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="fieldClosed">
+                <span>廃止年 (closed)</span>
+                <span class="opt-badge">任意</span>
+              </label>
+              <input type="number" id="fieldClosed" class="form-control" min="1872" max="1949" placeholder="未廃止・戦後存続なら空欄" />
+            </div>
+          </div>
+
+          <!-- Same routeId timeline preview -->
+          <div class="route-timeline-box" id="sameRouteTimelineBox" style="display:none;">
+            <div style="font-weight:800; color:var(--ink-main);">📅 同一 routeId の変遷一覧</div>
+            <div id="sameRouteTimelineList"></div>
+          </div>
+
+          <!-- N05 Connection Section -->
+          <div class="section-divider">
+            <div class="section-subtitle">
+              <span>🔗 1950年以降の既存路線との接続 (n05RouteGroupKey)</span>
+              <span class="badge badge-neutral" id="n05StatusBadge">N05未読込</span>
+            </div>
+            <div class="form-group">
+              <div class="input-row" style="flex-wrap:wrap;">
+                <input type="text" id="fieldN05Key" class="form-control mono" style="flex:1; min-width:220px;" placeholder="例: n05-relation-200101-name-東海道本線（戦前廃止は空欄可）" />
+                <button type="button" class="btn btn-primary" id="btnOpenN05Modal">
+                  🔍 N05候補から選択
+                </button>
+                <button type="button" class="btn" id="btnOpenKeyBuilder" title="N05ファイルが手元になくても、路線名・運営会社・関係IDからキーを計算します">
+                  🧮 手動計算
+                </button>
+              </div>
+              <p class="help-text">
+                <code>N05-25_RailroadSection2.geojson</code> を読み込むと候補一覧から選択できます。戦前に廃止され1950年以降へ接続しない路線は空欄にしてください。
+              </p>
+            </div>
+          </div>
+
+          <!-- History Note -->
+          <div class="form-group">
+            <label class="form-label" for="fieldHistoryNote">
+              <span>変遷についての説明 (historyNote)</span>
+              <span class="opt-badge">推奨</span>
+            </label>
+            <textarea id="fieldHistoryNote" class="form-control" rows="2" placeholder="例: 1889年新橋〜神戸全通時のルート。1934年丹那トンネル開通により御殿場線へ分離。"></textarea>
+          </div>
+
+          <!-- Source & Confidence Metadata -->
+          <div class="section-divider">
+            <div class="section-subtitle">
+              <span>📚 出典・根拠・信頼度メタデータ（任意）</span>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="fieldSourceInfo">
+                  <span>出典・資料名 (sourceInfo)</span>
+                </label>
+                <input type="text" id="fieldSourceInfo" class="form-control" placeholder="例: 日本鉄道史 上篇 / 地形図" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fieldSourceUrl">
+                  <span>出典URL (sourceUrl)</span>
+                </label>
+                <input type="url" id="fieldSourceUrl" class="form-control" placeholder="https://..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fieldConfidence">
+                  <span>線形・年代信頼度 (confidence)</span>
+                </label>
+                <select id="fieldConfidence" class="form-control">
+                  <option value="">未設定</option>
+                  <option value="high">high（高：地形図・公文書等で確認済）</option>
+                  <option value="medium">medium（中：概ね確実・一部推定）</option>
+                  <option value="low">low（低：概略ルート・要検証）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-footer">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-lg" id="btnSaveRoute">
+              💾 路線データを登録・更新
+            </button>
+            <button type="button" class="btn" id="btnResetForm">
+              リセット
+            </button>
+          </div>
+          <button type="button" class="btn btn-danger" id="btnDeleteCurrentRoute" style="display:none;">
+            🗑️ この路線を削除
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom: Registered Routes Table -->
+    <section class="panel list-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          📋 登録済み戦前路線一覧
+          <span class="badge badge-info" id="routeCountBadge">0 件</span>
+          <span class="badge badge-neutral" id="routeGroupCountBadge">0 系統 (routeId)</span>
+        </h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btnLoadSampleData" title="動作確認用のサンプルデータ（東海道本線 旧線・新線など）を追加します">
+            ✨ サンプルデータ追加
+          </button>
+          <button type="button" class="btn btn-sm btn-danger" id="btnClearAllData" title="作業中の全データを削除して初期化します">
+            全データ初期化
+          </button>
+        </div>
+      </div>
+
+      <div class="list-controls">
+        <div class="list-filters">
+          <input type="search" id="searchRoutesInput" class="form-control" style="max-width:300px;" placeholder="🔍 路線名・routeId・事業者・メモで検索..." />
+          <select id="filterOperatorType" class="form-control" style="width:auto;">
+            <option value="all">事業者種別: すべて</option>
+            <option value="ministry">ministry (官設/鉄道省)</option>
+            <option value="jnr">jnr (国鉄)</option>
+            <option value="other">other (私鉄/公営/その他)</option>
+            <option value="jr">jr</option>
+          </select>
+          <select id="sortRoutesSelect" class="form-control" style="width:auto;">
+            <option value="routeId_year">並び順: routeId → 開始年順</option>
+            <option value="year_asc">並び順: 有効開始年 昇順</option>
+            <option value="name_asc">並び順: 路線名順</option>
+            <option value="added_desc">並び順: 登録・更新順</option>
+          </select>
+        </div>
+        <div style="font-size:13px; color:var(--ink-muted); font-weight:600;">
+          保存先: <code>data/custom/pre1950_routes.geojson</code>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="routes-table">
+          <thead>
+            <tr>
+              <th>状態</th>
+              <th>id</th>
+              <th>routeId</th>
+              <th>路線名</th>
+              <th>事業者 (種別)</th>
+              <th>有効期間</th>
+              <th>開業/廃止</th>
+              <th>N05接続キー</th>
+              <th>形状</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="routesTableBody">
+            <tr>
+              <td colspan="10" style="text-align:center; padding:28px; color:var(--ink-muted);">
+                まだ路線データが登録されていません。左の地図で線路を描画して登録するか、既存の <code>pre1950_routes.geojson</code> を読み込んでください。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal 1: N05 Candidate Selector -->
+  <div class="modal-backdrop" id="n05Modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">🔗 N05-25 1950年以降路線候補の選択</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="n05Modal">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input type="search" id="n05SearchInput" class="form-control" style="flex:1;" placeholder="路線名 (N05_002)、運営会社 (N05_003)、関係ID (N05_006)、キーで検索..." />
+          <label class="btn btn-primary">
+            📂 N05ファイル読込
+            <input type="file" id="inputN05FileModal" accept=".geojson,.json" hidden />
+          </label>
+        </div>
+        <div id="n05SummaryText" class="help-text">
+          <code>data/source/n05-25/N05-25_RailroadSection2.geojson</code> を読み込むと、<code>js/n05Adapter.js</code> と同一仕様の <code>routeGroupKey</code> を自動計算して一覧表示します。
+        </div>
+        <div class="n05-candidate-list" id="n05CandidateList">
+          <div style="padding:24px; text-align:center; color:var(--ink-muted);">
+            N05 GeoJSONファイルがまだ読み込まれていません。
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btnClearN05Key">接続キーを空欄にする（戦前廃止）</button>
+        <button type="button" class="btn btn-primary" data-close-modal="n05Modal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Manual N05 Key Builder -->
+  <div class="modal-backdrop" id="keyBuilderModal">
+    <div class="modal-dialog" style="max-width:560px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🧮 n05RouteGroupKey 手動計算ヘルパー</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="keyBuilderModal">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <p class="help-text">
+          <code>js/n05Adapter.js</code> と同じ正規化ロジックで <code>n05RouteGroupKey</code> を生成します。関係ID（N05_006）がある場合は関係ID＋路線名、ない場合は路線名＋運営会社から生成されます。
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="kbRouteName">N05_002 路線名（必須）</label>
+          <input type="text" id="kbRouteName" class="form-control" placeholder="例: 東海道本線" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="kbOperator">N05_003 運営会社（関係IDがない場合に使用）</label>
+          <input type="text" id="kbOperator" class="form-control" placeholder="例: 日本国有鉄道" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="kbRelId">N05_006 関係ID（存在する場合のみ入力）</label>
+          <input type="text" id="kbRelId" class="form-control mono" placeholder="例: 200101（空欄なら路線名＋運営会社形式になります）" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">生成プレビュー</label>
+          <input type="text" id="kbPreview" class="form-control mono" readonly style="background:var(--bg-paper-alt);" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="keyBuilderModal">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="btnApplyBuiltKey">このキーをフォームへ反映</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Raw Coordinates Editor -->
+  <div class="modal-backdrop" id="coordModal">
+    <div class="modal-dialog" style="max-width:660px;">
+      <div class="modal-header">
+        <h3 class="modal-title">📐 座標配列の確認・直接編集（GeoJSON [経度, 緯度] 順）</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="coordModal">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <p class="help-text">
+          1セグメントの場合は <code>[[経度, 緯度], [経度, 緯度], ...]</code>（LineString）、複数セグメントの場合は <code>[[[経度, 緯度], ...], [[経度, 緯度], ...]]</code>（MultiLineString）形式で編集できます。
+        </p>
+        <textarea id="coordJsonTextarea" class="form-control mono" rows="12"></textarea>
+        <div id="coordJsonError" style="color:var(--ink-red); font-size:13px; font-weight:700; display:none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btnSwapLatLng" title="誤って [緯度, 経度] で貼り付けた場合に一括反転します">🔄 緯度・経度を入替</button>
+        <button type="button" class="btn" data-close-modal="coordModal">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="btnApplyCoordJson">座標を反映</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: GeoJSON Import Mode Selector -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">📂 pre1950_routes.geojson の読み込み方法</h3>
+        <button type="button" class="btn btn-sm" data-close-modal="importModal">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <p id="importSummaryText" style="margin:0; font-weight:700;"></p>
+        <p class="help-text">
+          現在作業中のデータを保持したまま追加するか、読み込んだファイルの内容に置き換えるかを選択してください。
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal="importModal">キャンセル</button>
+        <button type="button" class="btn btn-danger" id="btnImportReplace">上書きして置換</button>
+        <button type="button" class="btn btn-primary" id="btnImportAppend">既存データに追加（保持）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Leaflet JS with Automatic Fallback Loader -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin="anonymous"
+  ></script>
+  <script>
+    (function bootstrapApp() {
+      function startEditor() {
+        if (typeof window.L === 'undefined') {
+          var notice = document.getElementById('mapFallbackNotice');
+          if (notice) notice.style.display = 'flex';
+          return;
+        }
+        initEditorApp();
+      }
+
+      if (typeof window.L === 'undefined') {
+        var fallbackScript = document.createElement('script');
+        fallbackScript.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+        fallbackScript.crossOrigin = 'anonymous';
+        fallbackScript.onload = startEditor;
+        fallbackScript.onerror = function () {
+          var notice = document.getElementById('mapFallbackNotice');
+          if (notice) notice.style.display = 'flex';
+        };
+        document.head.appendChild(fallbackScript);
+      } else {
+        startEditor();
+      }
+
+      function initEditorApp() {
+        'use strict';
+
+        /* =========================================================================
+         * 1. Constants & State
+         * ========================================================================= */
+        const STORAGE_KEY = 'japan_railway_pre1950_editor_v1';
+        const MIN_YEAR = 1872;
+        const MAX_YEAR = 1949;
+
+        const OPERATOR_COLORS = {
+          ministry: '#b23a2c', // 官設・鉄道省: 朱インク
+          jnr: '#24527a',      // 国鉄: ブルーブラックインク
+          other: '#2b6649',    // 私鉄・その他: 深緑インク
+          jr: '#1d6fa5'        // JR: 青インク
+        };
+
+        const N05_OP_TYPE_LABELS = {
+          '11': '新幹線(JR)',
+          '12': 'JR在来線',
+          '13': '公営鉄道',
+          '14': '民営鉄道',
+          '15': '第三セクター',
+          '16': '軌道等',
+          '1': '新幹線',
+          '2': 'JR在来線',
+          '3': '公営鉄道',
+          '4': '民営鉄道',
+          '5': '第三セクター'
+        };
+
+        const state = {
+          routes: [],               // Array of internal route objects
+          editingRouteIndex: -1,    // -1 = new route, >= 0 = index in state.routes
+          segments: [[]],           // Array of segments, each segment is Array<[lng, lat]>
+          activeSegmentIndex: 0,
+          selectedVertex: null,     // { segIdx, ptIdx }
+          undoStack: [],            // Snapshots of segments
+          mapMode: 'draw',          // 'draw' | 'edit' | 'select'
+          n05Groups: [],            // Aggregated N05 route groups
+          n05SelectedGroup: null,   // Currently selected N05 group for map preview
+          showN05Overlay: false,
+          pendingImportFeatures: null
+        };
+
+        /* =========================================================================
+         * 2. N05 Adapter Compatibility Logic (js/n05Adapter.js exact specification)
+         * ========================================================================= */
+        function normalizeN05Identity(value, fallback = 'unknown') {
+          if (value === null || value === undefined) return fallback;
+          const normalized = String(value)
+            .normalize('NFKC')
+            .toLowerCase()
+            .trim()
+            .replace(/[\s\u3000・･／/()（）【】\[\]「」『』\-－―‐_]+/g, '-')
+            .replace(/[^a-z0-9\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\-]+/g, '')
+            .replace(/-+/g, '-')
+            .replace(/^-+|-+$/g, '');
+          return normalized || fallback;
+        }
+
+        function extractN05RelationshipId(props) {
+          if (!props) return '';
+          const raw = props.N05_006;
+          if (raw === null || raw === undefined) return '';
+          const trimmed = String(raw).normalize('NFKC').trim();
+          if (!trimmed || trimmed === '-' || trimmed === 'null' || trimmed === 'undefined') {
+            return '';
+          }
+          return trimmed;
+        }
+
+        function buildN05RouteGroupKey(props) {
+          const routeName = props?.N05_002 ?? '';
+          const operatorName = props?.N05_003 ?? '';
+          const relationshipId = extractN05RelationshipId(props);
+          const routeNameIdentity = normalizeN05Identity(routeName, 'unknown-route');
+
+          if (relationshipId) {
+            const relIdentity = normalizeN05Identity(relationshipId, relationshipId.toLowerCase());
+            return `n05-relation-${relIdentity}-name-${routeNameIdentity}`;
+          }
+
+          const operatorIdentity = normalizeN05Identity(operatorName, 'unknown-operator');
+          return `n05-name-${routeNameIdentity}-operator-${operatorIdentity}`;
+        }
+
+        /* =========================================================================
+         * 3. Utility Helpers
+         * ========================================================================= */
+        function showToast(message, type = 'info') {
+          const container = document.getElementById('toastContainer');
+          const toast = document.createElement('div');
+          toast.className = `toast ${type}`;
+          toast.textContent = message;
+          container.appendChild(toast);
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.25s';
+            setTimeout(() => toast.remove(), 260);
+          }, 3400);
+        }
+
+        function escapeHtml(str) {
+          if (str === null || str === undefined) return '';
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+        }
+
+        function deepCloneSegments(segs) {
+          return segs.map(seg => seg.map(pt => [Number(pt[0]), Number(pt[1])]));
+        }
+
+        function roundCoord(val) {
+          return Math.round(Number(val) * 1e6) / 1e6;
+        }
+
+        function pushUndoSnapshot() {
+          state.undoStack.push(deepCloneSegments(state.segments));
+          if (state.undoStack.length > 40) {
+            state.undoStack.shift();
+          }
+        }
+
+        function generateUniqueId(baseHint = '') {
+          const cleanHint = baseHint
+            .normalize('NFKC')
+            .toLowerCase()
+            .replace(/[^a-z0-9\-_]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+          const prefix = cleanHint ? `pre1950-${cleanHint}` : 'pre1950';
+          const existingIds = new Set(state.routes.map(r => r.id));
+          let counter = state.routes.length + 1;
+          let candidate = `${prefix}-${String(counter).padStart(3, '0')}`;
+          while (existingIds.has(candidate)) {
+            counter++;
+            candidate = `${prefix}-${String(counter).padStart(3, '0')}`;
+          }
+          return candidate;
+        }
+
+        function saveToLocalStorage() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.routes));
+          } catch (e) {
+            console.warn('LocalStorage保存エラー:', e);
+          }
+        }
+
+        function loadFromLocalStorage() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.routes = parsed;
+            }
+          } catch (e) {
+            console.warn('LocalStorage読込エラー:', e);
+          }
+        }
+
+        /* =========================================================================
+         * 4. Leaflet Map Initialization & Layers
+         * ========================================================================= */
+        const baseLayers = {
+          gsi_pale: L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+            attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>',
+            maxZoom: 18
+          }),
+          gsi_std: L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+            attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>',
+            maxZoom: 18
+          }),
+          osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+          }),
+          gsi_photo: L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg', {
+            attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>',
+            maxZoom: 18
+          })
+        };
+
+        const map = L.map('map', {
+          center: [35.6812, 139.7671], // 東京駅付近
+          zoom: 10,
+          layers: [baseLayers.gsi_pale],
+          doubleClickZoom: false
+        });
+
+        const registeredRoutesLayer = L.layerGroup().addTo(map);
+        const n05ReferenceLayer = L.layerGroup().addTo(map);
+        const activeEditLayer = L.layerGroup().addTo(map);
+        const vertexHandlesLayer = L.layerGroup().addTo(map);
+
+        /* =========================================================================
+         * 5. Map Rendering & Interactive Geometry Editing
+         * ========================================================================= */
+        function setMapMode(mode) {
+          state.mapMode = mode;
+          document.getElementById('btnModeDraw').classList.toggle('active-mode', mode === 'draw');
+          document.getElementById('btnModeEdit').classList.toggle('active-mode', mode === 'edit');
+          document.getElementById('btnModeSelect').classList.toggle('active-mode', mode === 'select');
+
+          const mapEl = document.getElementById('map');
+          const hintEl = document.getElementById('mapModeHint');
+          if (mode === 'draw') {
+            mapEl.style.cursor = 'crosshair';
+            hintEl.textContent = '【描画モード】地図をクリック/タップして現在の線分に頂点を追加します。';
+          } else if (mode === 'edit') {
+            mapEl.style.cursor = 'default';
+            hintEl.textContent = '【頂点編集モード】オレンジ点ドラッグで移動、青点クリックで頂点挿入、頂点右クリックで削除。';
+          } else {
+            mapEl.style.cursor = 'pointer';
+            hintEl.textContent = '【路線選択モード】地図上の登録済み線路をクリックして編集対象に読み込みます。';
+          }
+          renderActiveGeometry();
+        }
+
+        function renderRegisteredRoutes() {
+          registeredRoutesLayer.clearLayers();
+          const yearMode = document.getElementById('mapYearMode').value;
+          const filterYear = Number(document.getElementById('mapFilterYear').value);
+
+          state.routes.forEach((route, idx) => {
+            if (idx === state.editingRouteIndex) return;
+
+            if (yearMode === 'year' && !isNaN(filterYear)) {
+              if (route.validFrom > filterYear || route.validTo < filterYear) {
+                return;
+              }
+            }
+
+            const color = OPERATOR_COLORS[route.operatorType] || '#5c4938';
+            const latLngMulti = route.segments.map(seg => seg.map(pt => [pt[1], pt[0]]));
+            if (latLngMulti.length === 0) return;
+
+            const poly = L.polyline(latLngMulti, {
+              color: color,
+              weight: 4.5,
+              opacity: 0.78
+            });
+
+            const periodStr = `${route.validFrom ?? '?'}–${route.validTo ?? '?'}`;
+            poly.bindTooltip(
+              `<strong>${escapeHtml(route.name || '(無題)')}</strong> (${periodStr})<br>` +
+              `<small>routeId: ${escapeHtml(route.routeId)} / ${escapeHtml(route.operator || '')}</small>`,
+              { sticky: true }
+            );
+
+            poly.on('click', (e) => {
+              L.DomEvent.stopPropagation(e);
+              loadRouteIntoForm(idx, false);
+              showToast(`「${route.name}」(${periodStr}) を編集フォームに読み込みました`, 'info');
+            });
+
+            poly.addTo(registeredRoutesLayer);
+          });
+        }
+
+        function renderActiveGeometry() {
+          activeEditLayer.clearLayers();
+          vertexHandlesLayer.clearLayers();
+
+          if (!Array.isArray(state.segments) || state.segments.length === 0) {
+            state.segments = [[]];
+            state.activeSegmentIndex = 0;
+          }
+          if (state.activeSegmentIndex >= state.segments.length) {
+            state.activeSegmentIndex = state.segments.length - 1;
+          }
+
+          state.segments.forEach((seg, segIdx) => {
+            if (seg.length === 0) return;
+            const isActiveSeg = segIdx === state.activeSegmentIndex;
+            const latLngs = seg.map(pt => [pt[1], pt[0]]);
+
+            L.polyline(latLngs, {
+              color: '#fffdf9',
+              weight: isActiveSeg ? 9 : 7,
+              opacity: 0.9,
+              interactive: false
+            }).addTo(activeEditLayer);
+
+            const mainLine = L.polyline(latLngs, {
+              color: isActiveSeg ? '#c2410c' : '#ea580c',
+              weight: isActiveSeg ? 5.5 : 4,
+              opacity: 0.95,
+              dashArray: isActiveSeg ? null : '6, 4'
+            }).addTo(activeEditLayer);
+
+            mainLine.on('click', (e) => {
+              L.DomEvent.stopPropagation(e);
+              state.activeSegmentIndex = segIdx;
+              renderActiveGeometry();
+              updateSegmentUI();
+            });
+
+            seg.forEach((pt, ptIdx) => {
+              const isSelected =
+                state.selectedVertex &&
+                state.selectedVertex.segIdx === segIdx &&
+                state.selectedVertex.ptIdx === ptIdx;
+
+              const size = state.mapMode === 'edit' ? 15 : 11;
+              const icon = L.divIcon({
+                className: `vertex-marker ${isSelected ? 'selected-vertex' : ''}`,
+                iconSize: [size, size],
+                iconAnchor: [size / 2, size / 2]
+              });
+
+              const marker = L.marker([pt[1], pt[0]], {
+                icon: icon,
+                draggable: state.mapMode === 'edit' || state.mapMode === 'draw'
+              }).addTo(vertexHandlesLayer);
+
+              marker.on('click', (e) => {
+                L.DomEvent.stopPropagation(e);
+                state.activeSegmentIndex = segIdx;
+                state.selectedVertex = { segIdx, ptIdx };
+                renderActiveGeometry();
+                updateSegmentUI();
+              });
+
+              marker.on('contextmenu', (e) => {
+                L.DomEvent.stopPropagation(e);
+                deleteVertexAt(segIdx, ptIdx);
+              });
+
+              marker.on('dragstart', () => {
+                pushUndoSnapshot();
+                state.activeSegmentIndex = segIdx;
+                state.selectedVertex = { segIdx, ptIdx };
+              });
+
+              marker.on('drag', (e) => {
+                const ll = e.target.getLatLng();
+                state.segments[segIdx][ptIdx] = [roundCoord(ll.lng), roundCoord(ll.lat)];
+                updatePolylineOnly();
+              });
+
+              marker.on('dragend', () => {
+                renderActiveGeometry();
+                updateSegmentUI();
+              });
+            });
+
+            if (state.mapMode === 'edit' && seg.length >= 2) {
+              for (let i = 0; i < seg.length - 1; i++) {
+                const p1 = seg[i];
+                const p2 = seg[i + 1];
+                const midLng = roundCoord((p1[0] + p2[0]) / 2);
+                const midLat = roundCoord((p1[1] + p2[1]) / 2);
+
+                const midIcon = L.divIcon({
+                  className: 'midpoint-marker',
+                  iconSize: [12, 12],
+                  iconAnchor: [6, 6]
+                });
+
+                const midMarker = L.marker([midLat, midLng], {
+                  icon: midIcon,
+                  title: 'クリックしてここに頂点を挿入'
+                }).addTo(vertexHandlesLayer);
+
+                midMarker.on('click', (e) => {
+                  L.DomEvent.stopPropagation(e);
+                  pushUndoSnapshot();
+                  state.segments[segIdx].splice(i + 1, 0, [midLng, midLat]);
+                  state.activeSegmentIndex = segIdx;
+                  state.selectedVertex = { segIdx, ptIdx: i + 1 };
+                  renderActiveGeometry();
+                  updateSegmentUI();
+                });
+              }
+            }
+          });
+
+          updateSegmentUI();
+        }
+
+        function updatePolylineOnly() {
+          activeEditLayer.clearLayers();
+          state.segments.forEach((seg, segIdx) => {
+            if (seg.length === 0) return;
+            const isActiveSeg = segIdx === state.activeSegmentIndex;
+            const latLngs = seg.map(pt => [pt[1], pt[0]]);
+            L.polyline(latLngs, {
+              color: '#fffdf9',
+              weight: isActiveSeg ? 9 : 7,
+              opacity: 0.9,
+              interactive: false
+            }).addTo(activeEditLayer);
+            L.polyline(latLngs, {
+              color: isActiveSeg ? '#c2410c' : '#ea580c',
+              weight: isActiveSeg ? 5.5 : 4,
+              opacity: 0.95
+            }).addTo(activeEditLayer);
+          });
+        }
+
+        function deleteVertexAt(segIdx, ptIdx) {
+          if (!state.segments[segIdx]) return;
+          pushUndoSnapshot();
+          state.segments[segIdx].splice(ptIdx, 1);
+          if (state.segments[segIdx].length === 0 && state.segments.length > 1) {
+            state.segments.splice(segIdx, 1);
+            state.activeSegmentIndex = Math.max(0, state.segments.length - 1);
+          }
+          state.selectedVertex = null;
+          renderActiveGeometry();
+          showToast('頂点を削除しました', 'info');
+        }
+
+        function updateSegmentUI() {
+          const chipsContainer = document.getElementById('segmentChips');
+          chipsContainer.innerHTML = '';
+
+          let totalPoints = 0;
+          const nonEmptySegments = state.segments.filter(s => s.length > 0);
+
+          state.segments.forEach((seg, idx) => {
+            totalPoints += seg.length;
+            const chip = document.createElement('span');
+            chip.className = `seg-chip ${idx === state.activeSegmentIndex ? 'active' : ''}`;
+            chip.innerHTML = `線分 ${idx + 1} (${seg.length}点)`;
+            chip.title = 'クリックしてこの線分を編集対象に選択';
+            chip.onclick = () => {
+              state.activeSegmentIndex = idx;
+              renderActiveGeometry();
+            };
+
+            if (state.segments.length > 1) {
+              const delSpan = document.createElement('span');
+              delSpan.textContent = ' ✕';
+              delSpan.style.marginLeft = '4px';
+              delSpan.title = 'この線分を削除';
+              delSpan.onclick = (e) => {
+                e.stopPropagation();
+                pushUndoSnapshot();
+                state.segments.splice(idx, 1);
+                if (state.activeSegmentIndex >= state.segments.length) {
+                  state.activeSegmentIndex = state.segments.length - 1;
+                }
+                renderActiveGeometry();
+              };
+              chip.appendChild(delSpan);
+            }
+            chipsContainer.appendChild(chip);
+          });
+
+          const geomType = nonEmptySegments.length > 1 ? 'MultiLineString' : 'LineString';
+          document.getElementById('geomTypeIndicator').textContent = geomType;
+          document.getElementById('totalPointsIndicator').textContent = `計 ${totalPoints} 頂点`;
+        }
+
+        function renderN05Overlay() {
+          n05ReferenceLayer.clearLayers();
+          const btn = document.getElementById('btnToggleN05Layer');
+          if (!state.n05SelectedGroup) {
+            btn.disabled = true;
+            btn.textContent = '👁️ N05参考表示: OFF';
+            return;
+          }
+          btn.disabled = false;
+          btn.textContent = state.showN05Overlay ? '👁️ N05参考表示: ON' : '👁️ N05参考表示: OFF';
+
+          if (!state.showN05Overlay) return;
+
+          state.n05SelectedGroup.geometries.forEach(geom => {
+            if (!geom || !geom.coordinates) return;
+            if (geom.type === 'LineString') {
+              const latLngs = geom.coordinates.map(c => [c[1], c[0]]);
+              L.polyline(latLngs, {
+                color: '#644185',
+                weight: 5,
+                opacity: 0.7,
+                dashArray: '8, 6'
+              })
+                .bindTooltip(`N05参照: ${escapeHtml(state.n05SelectedGroup.routeName)} (${escapeHtml(state.n05SelectedGroup.routeGroupKey)})`)
+                .addTo(n05ReferenceLayer);
+            } else if (geom.type === 'MultiLineString') {
+              const multiLatLngs = geom.coordinates.map(line => line.map(c => [c[1], c[0]]));
+              L.polyline(multiLatLngs, {
+                color: '#644185',
+                weight: 5,
+                opacity: 0.7,
+                dashArray: '8, 6'
+              })
+                .bindTooltip(`N05参照: ${escapeHtml(state.n05SelectedGroup.routeName)} (${escapeHtml(state.n05SelectedGroup.routeGroupKey)})`)
+                .addTo(n05ReferenceLayer);
+            }
+          });
+        }
+
+        // Map Click -> Add vertex in draw mode
+        map.on('click', (e) => {
+          if (state.mapMode !== 'draw') return;
+          pushUndoSnapshot();
+          const lng = roundCoord(e.latlng.lng);
+          const lat = roundCoord(e.latlng.lat);
+          if (!state.segments[state.activeSegmentIndex]) {
+            state.segments[state.activeSegmentIndex] = [];
+          }
+          state.segments[state.activeSegmentIndex].push([lng, lat]);
+          state.selectedVertex = {
+            segIdx: state.activeSegmentIndex,
+            ptIdx: state.segments[state.activeSegmentIndex].length - 1
+          };
+          renderActiveGeometry();
+        });
+
+        map.on('mousemove', (e) => {
+          const lng = roundCoord(e.latlng.lng).toFixed(5);
+          const lat = roundCoord(e.latlng.lat).toFixed(5);
+          document.getElementById('cursorCoordDisplay').textContent = `経度: ${lng}, 緯度: ${lat}`;
+        });
+
+        /* =========================================================================
+         * 6. Form Management & Route CRUD
+         * ========================================================================= */
+        function getFormValues() {
+          const validFromRaw = document.getElementById('fieldValidFrom').value.trim();
+          const validToRaw = document.getElementById('fieldValidTo').value.trim();
+          const openedRaw = document.getElementById('fieldOpened').value.trim();
+          const closedRaw = document.getElementById('fieldClosed').value.trim();
+
+          return {
+            id: document.getElementById('fieldId').value.trim(),
+            routeId: document.getElementById('fieldRouteId').value.trim(),
+            name: document.getElementById('fieldName').value.trim(),
+            operator: document.getElementById('fieldOperator').value.trim(),
+            operatorType: document.getElementById('fieldOperatorType').value,
+            validFrom: validFromRaw === '' ? null : Number(validFromRaw),
+            validTo: validToRaw === '' ? null : Number(validToRaw),
+            opened: openedRaw === '' ? null : Number(openedRaw),
+            closed: closedRaw === '' ? null : Number(closedRaw),
+            n05RouteGroupKey: document.getElementById('fieldN05Key').value.trim(),
+            historyNote: document.getElementById('fieldHistoryNote').value.trim(),
+            sourceInfo: document.getElementById('fieldSourceInfo').value.trim(),
+            sourceUrl: document.getElementById('fieldSourceUrl').value.trim(),
+            confidence: document.getElementById('fieldConfidence').value
+          };
+        }
+
+        function populateForm(route) {
+          document.getElementById('fieldId').value = route.id ?? '';
+          document.getElementById('fieldRouteId').value = route.routeId ?? '';
+          document.getElementById('fieldName').value = route.name ?? '';
+          document.getElementById('fieldOperator').value = route.operator ?? '';
+          document.getElementById('fieldOperatorType').value = route.operatorType || 'ministry';
+          document.getElementById('fieldValidFrom').value = route.validFrom ?? '';
+          document.getElementById('fieldValidTo').value = route.validTo ?? '';
+          document.getElementById('fieldOpened').value = route.opened ?? '';
+          document.getElementById('fieldClosed').value = route.closed ?? '';
+          document.getElementById('fieldN05Key').value = route.n05RouteGroupKey ?? '';
+          document.getElementById('fieldHistoryNote').value = route.historyNote ?? '';
+          document.getElementById('fieldSourceInfo').value = route.sourceInfo ?? '';
+          document.getElementById('fieldSourceUrl').value = route.sourceUrl ?? '';
+          document.getElementById('fieldConfidence').value = route.confidence ?? '';
+          updateSameRouteTimeline();
+        }
+
+        function resetFormToNew() {
+          state.editingRouteIndex = -1;
+          state.segments = [[]];
+          state.activeSegmentIndex = 0;
+          state.selectedVertex = null;
+          state.undoStack = [];
+
+          populateForm({
+            id: generateUniqueId(),
+            routeId: '',
+            name: '',
+            operator: '',
+            operatorType: 'ministry',
+            validFrom: '',
+            validTo: '',
+            opened: '',
+            closed: '',
+            n05RouteGroupKey: '',
+            historyNote: '',
+            sourceInfo: '',
+            sourceUrl: '',
+            confidence: ''
+          });
+
+          document.getElementById('editingStateBadge').textContent = '新規路線作成';
+          document.getElementById('editingStateBadge').className = 'badge badge-info';
+          document.getElementById('btnDeleteCurrentRoute').style.display = 'none';
+
+          setMapMode('draw');
+          renderRegisteredRoutes();
+          renderActiveGeometry();
+          renderRoutesTable();
+        }
+
+        function loadRouteIntoForm(index, fitBounds = true) {
+          const route = state.routes[index];
+          if (!route) return;
+
+          state.editingRouteIndex = index;
+          state.segments = deepCloneSegments(route.segments);
+          if (state.segments.length === 0) state.segments = [[]];
+          state.activeSegmentIndex = 0;
+          state.selectedVertex = null;
+          state.undoStack = [];
+
+          populateForm(route);
+
+          document.getElementById('editingStateBadge').textContent = `編集中: ${route.id}`;
+          document.getElementById('editingStateBadge').className = 'badge badge-warn';
+          document.getElementById('btnDeleteCurrentRoute').style.display = 'inline-flex';
+
+          setMapMode('edit');
+          renderRegisteredRoutes();
+          renderActiveGeometry();
+          renderRoutesTable();
+
+          if (fitBounds) {
+            zoomToSegments(state.segments);
+          }
+        }
+
+        function zoomToSegments(segments) {
+          const allLatLngs = [];
+          segments.forEach(seg => {
+            seg.forEach(pt => allLatLngs.push([pt[1], pt[0]]));
+          });
+          if (allLatLngs.length === 1) {
+            map.setView(allLatLngs[0], 14);
+          } else if (allLatLngs.length >= 2) {
+            const bounds = L.latLngBounds(allLatLngs);
+            map.fitBounds(bounds, { padding: [45, 45], maxZoom: 15 });
+          }
+        }
+
+        function cloneForNextTransition() {
+          const current = getFormValues();
+          if (!current.routeId && !current.name) {
+            showToast('先に元となる路線情報（routeId・路線名）を入力してください', 'warning');
+            return;
+          }
+          const nextValidFrom =
+            current.validTo !== null && !isNaN(current.validTo) && current.validTo < MAX_YEAR
+              ? current.validTo + 1
+              : '';
+
+          state.editingRouteIndex = -1;
+          state.undoStack = [];
+          state.selectedVertex = null;
+          state.segments = deepCloneSegments(state.segments);
+          if (state.segments.length === 0) state.segments = [[]];
+
+          const nextId = generateUniqueId(current.routeId || current.name);
+          populateForm({
+            ...current,
+            id: nextId,
+            validFrom: nextValidFrom,
+            validTo: 1949,
+            historyNote: ''
+          });
+
+          document.getElementById('editingStateBadge').textContent = '新規時期作成（routeId継承）';
+          document.getElementById('editingStateBadge').className = 'badge badge-ok';
+          document.getElementById('btnDeleteCurrentRoute').style.display = 'none';
+
+          setMapMode('edit');
+          renderRegisteredRoutes();
+          renderActiveGeometry();
+          renderRoutesTable();
+          showToast(`routeId「${current.routeId}」を引き継いで次期データを作成中です`, 'success');
+        }
+
+        function saveCurrentRoute() {
+          const values = getFormValues();
+          const cleanedSegments = state.segments
+            .map(seg => seg.map(pt => [roundCoord(pt[0]), roundCoord(pt[1])]))
+            .filter(seg => seg.length > 0);
+
+          const quickErrors = [];
+          if (!values.id) quickErrors.push('データ固有ID (id) を入力してください。');
+          if (!values.routeId) quickErrors.push('系統路線ID (routeId) を入力してください。');
+          if (!values.name) quickErrors.push('当時の路線名 (name) を入力してください。');
+          if (values.validFrom === null || isNaN(values.validFrom) || values.validFrom < MIN_YEAR || values.validFrom > MAX_YEAR) {
+            quickErrors.push(`有効開始年 (validFrom) は ${MIN_YEAR}～${MAX_YEAR} の整数で入力してください。`);
+          }
+          if (values.validTo === null || isNaN(values.validTo) || values.validTo < MIN_YEAR || values.validTo > MAX_YEAR) {
+            quickErrors.push(`有効終了年 (validTo) は ${MIN_YEAR}～${MAX_YEAR} の整数で入力してください。`);
+          }
+          if (values.validFrom !== null && values.validTo !== null && values.validTo < values.validFrom) {
+            quickErrors.push('有効終了年 (validTo) は有効開始年 (validFrom) 以降にしてください。');
+          }
+          if (cleanedSegments.length === 0 || cleanedSegments.some(s => s.length < 2)) {
+            quickErrors.push('地図上で線路を描画してください（各線分につき2点以上の座標が必要です）。');
+          }
+
+          const dupIdx = state.routes.findIndex(
+            (r, i) => r.id === values.id && i !== state.editingRouteIndex
+          );
+          if (dupIdx !== -1) {
+            quickErrors.push(`ID「${values.id}」は既に他の路線で使用されています。別のIDを指定してください。`);
+          }
+
+          if (quickErrors.length > 0) {
+            alert('入力エラーがあります：\n\n・' + quickErrors.join('\n・'));
+            return;
+          }
+
+          const existingExtraProps =
+            state.editingRouteIndex >= 0 && state.routes[state.editingRouteIndex]._extraProps
+              ? state.routes[state.editingRouteIndex]._extraProps
+              : {};
+
+          const routeRecord = {
+            ...values,
+            segments: cleanedSegments,
+            _extraProps: existingExtraProps
+          };
+
+          if (state.editingRouteIndex >= 0) {
+            state.routes[state.editingRouteIndex] = routeRecord;
+            showToast(`「${routeRecord.name}」(${routeRecord.validFrom}–${routeRecord.validTo}) を更新しました`, 'success');
+          } else {
+            state.routes.push(routeRecord);
+            state.editingRouteIndex = state.routes.length - 1;
+            document.getElementById('editingStateBadge').textContent = `編集中: ${routeRecord.id}`;
+            document.getElementById('editingStateBadge').className = 'badge badge-warn';
+            document.getElementById('btnDeleteCurrentRoute').style.display = 'inline-flex';
+            showToast(`「${routeRecord.name}」(${routeRecord.validFrom}–${routeRecord.validTo}) を登録しました`, 'success');
+          }
+
+          saveToLocalStorage();
+          updateExistingRouteIdDatalist();
+          updateSameRouteTimeline();
+          renderRegisteredRoutes();
+          renderActiveGeometry();
+          renderRoutesTable();
+          updateValidationSummaryBadge();
+        }
+
+        function deleteRouteAt(index) {
+          const route = state.routes[index];
+          if (!route) return;
+          if (!confirm(`路線「${route.name}」(${route.id} / ${route.validFrom}–${route.validTo}) を削除しますか？`)) {
+            return;
+          }
+          state.routes.splice(index, 1);
+          saveToLocalStorage();
+          updateExistingRouteIdDatalist();
+
+          if (state.editingRouteIndex === index) {
+            resetFormToNew();
+          } else if (state.editingRouteIndex > index) {
+            state.editingRouteIndex--;
+          }
+
+          renderRegisteredRoutes();
+          renderRoutesTable();
+          updateValidationSummaryBadge();
+          showToast(`「${route.name}」を削除しました`, 'info');
+        }
+
+        function updateExistingRouteIdDatalist() {
+          const datalist = document.getElementById('existingRouteIdsList');
+          const mapByRouteId = new Map();
+          state.routes.forEach(r => {
+            if (!r.routeId) return;
+            if (!mapByRouteId.has(r.routeId)) {
+              mapByRouteId.set(r.routeId, []);
+            }
+            mapByRouteId.get(r.routeId).push(`${r.name}(${r.validFrom}-${r.validTo})`);
+          });
+
+          datalist.innerHTML = '';
+          mapByRouteId.forEach((labels, routeId) => {
+            const opt = document.createElement('option');
+            opt.value = routeId;
+            opt.label = labels.join(' / ');
+            datalist.appendChild(opt);
+          });
+        }
+
+        function updateSameRouteTimeline() {
+          const currentRouteId = document.getElementById('fieldRouteId').value.trim();
+          const box = document.getElementById('sameRouteTimelineBox');
+          const list = document.getElementById('sameRouteTimelineList');
+
+          if (!currentRouteId) {
+            box.style.display = 'none';
+            return;
+          }
+
+          const siblings = state.routes
+            .map((r, idx) => ({ r, idx }))
+            .filter(item => item.r.routeId === currentRouteId)
+            .sort((a, b) => (a.r.validFrom ?? 9999) - (b.r.validFrom ?? 9999));
+
+          if (siblings.length === 0) {
+            box.style.display = 'none';
+            return;
+          }
+
+          box.style.display = 'block';
+          list.innerHTML = siblings
+            .map(({ r, idx }) => {
+              const isCurr = idx === state.editingRouteIndex;
+              return `<div class="timeline-item ${isCurr ? 'current' : ''}">
+                <span>${r.validFrom}–${r.validTo}年：${escapeHtml(r.name)} (${escapeHtml(r.operator || '-')})</span>
+                <span class="mono" style="font-size:12px; color:var(--ink-muted);">${escapeHtml(r.id)}</span>
+              </div>`;
+            })
+            .join('');
+        }
+
+        /* =========================================================================
+         * 7. Validation Logic
+         * ========================================================================= */
+        function validateAllRoutes() {
+          const issues = [];
+          const idCounts = new Map();
+
+          state.routes.forEach(r => {
+            if (r.id) {
+              idCounts.set(r.id, (idCounts.get(r.id) || 0) + 1);
+            }
+          });
+
+          state.routes.forEach((r, idx) => {
+            const label = `${r.name || '(名称未設定)'} [${r.id || 'ID未設定'}]`;
+
+            if (!r.id || !r.id.trim()) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: id が未入力です。` });
+            } else if (idCounts.get(r.id) > 1) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: id「${r.id}」が重複しています。` });
+            }
+
+            if (!r.routeId || !r.routeId.trim()) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: routeId が未入力です。` });
+            }
+
+            if (!r.name || !r.name.trim()) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: 路線名 (name) が未入力です。` });
+            }
+
+            if (r.validFrom === null || r.validFrom === undefined || isNaN(r.validFrom) || !Number.isInteger(r.validFrom)) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: validFrom が数値で未入力です。` });
+            } else if (r.validFrom < MIN_YEAR || r.validFrom > MAX_YEAR) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: validFrom (${r.validFrom}) が ${MIN_YEAR}～${MAX_YEAR} の範囲外です。` });
+            }
+
+            if (r.validTo === null || r.validTo === undefined || isNaN(r.validTo) || !Number.isInteger(r.validTo)) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: validTo が数値で未入力です。` });
+            } else if (r.validTo > MAX_YEAR) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: validTo (${r.validTo}) が ${MAX_YEAR} を超過しています（1950年存続路線は1949にしてください）。` });
+            } else if (r.validTo < MIN_YEAR) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: validTo (${r.validTo}) が ${MIN_YEAR} 未満です。` });
+            }
+
+            if (
+              typeof r.validFrom === 'number' && !isNaN(r.validFrom) &&
+              typeof r.validTo === 'number' && !isNaN(r.validTo) &&
+              r.validTo < r.validFrom
+            ) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: validTo (${r.validTo}) が validFrom (${r.validFrom}) より前になっています。` });
+            }
+
+            if (!Array.isArray(r.segments) || r.segments.length === 0) {
+              issues.push({ level: 'error', routeIndex: idx, message: `${label}: ジオメトリ座標が存在しません（2点以上必要）。` });
+            } else {
+              r.segments.forEach((seg, sIdx) => {
+                if (!Array.isArray(seg) || seg.length < 2) {
+                  issues.push({ level: 'error', routeIndex: idx, message: `${label}: 線分 ${sIdx + 1} の座標が2点未満です。` });
+                } else {
+                  const outOfJapan = seg.some(pt => pt[0] < 115 || pt[0] > 160 || pt[1] < 18 || pt[1] > 50);
+                  if (outOfJapan) {
+                    issues.push({
+                      level: 'warning',
+                      routeIndex: idx,
+                      message: `${label}: 日本周辺の経度・緯度範囲外の座標が含まれています（緯度・経度が逆転していないか確認してください）。`
+                    });
+                  }
+                }
+              });
+            }
+
+            if (r.opened !== null && r.opened !== undefined && !isNaN(r.opened) && typeof r.validFrom === 'number') {
+              if (r.validFrom < r.opened) {
+                issues.push({
+                  level: 'warning',
+                  routeIndex: idx,
+                  message: `${label}: validFrom (${r.validFrom}) が開業年 opened (${r.opened}) より早くなっています。`
+                });
+              }
+            }
+            if (r.closed !== null && r.closed !== undefined && !isNaN(r.closed) && typeof r.validTo === 'number') {
+              if (r.validTo > r.closed) {
+                issues.push({
+                  level: 'warning',
+                  routeIndex: idx,
+                  message: `${label}: validTo (${r.validTo}) が廃止年 closed (${r.closed}) より後になっています。`
+                });
+              }
+            }
+          });
+
+          const byRouteId = new Map();
+          state.routes.forEach((r, idx) => {
+            if (!r.routeId) return;
+            if (!byRouteId.has(r.routeId)) byRouteId.set(r.routeId, []);
+            byRouteId.get(r.routeId).push({ r, idx });
+          });
+
+          byRouteId.forEach((items, routeId) => {
+            if (items.length < 2) return;
+            for (let i = 0; i < items.length; i++) {
+              for (let j = i + 1; j < items.length; j++) {
+                const a = items[i];
+                const b = items[j];
+                if (
+                  typeof a.r.validFrom === 'number' && typeof a.r.validTo === 'number' &&
+                  typeof b.r.validFrom === 'number' && typeof b.r.validTo === 'number'
+                ) {
+                  const overlaps = a.r.validFrom <= b.r.validTo && b.r.validFrom <= a.r.validTo;
+                  if (overlaps) {
+                    issues.push({
+                      level: 'warning',
+                      routeIndex: a.idx,
+                      message: `【期間重複警告】routeId「${routeId}」内で「${a.r.name}」(${a.r.validFrom}–${a.r.validTo}) と「${b.r.name}」(${b.r.validFrom}–${b.r.validTo}) の有効期間が重複しています（複数線区並存の場合は問題ありません）。`
+                    });
+                  }
+                }
+              }
+            }
+          });
+
+          return issues;
+        }
+
+        function updateValidationSummaryBadge() {
+          const issues = validateAllRoutes();
+          const errCount = issues.filter(i => i.level === 'error').length;
+          const warnCount = issues.filter(i => i.level === 'warning').length;
+          document.getElementById('headerErrorBadge').textContent = String(errCount + warnCount);
+          return issues;
+        }
+
+        function openValidationPanel() {
+          const issues = updateValidationSummaryBadge();
+          const errCount = issues.filter(i => i.level === 'error').length;
+          const warnCount = issues.filter(i => i.level === 'warning').length;
+
+          document.getElementById('valErrorCount').textContent = `エラー: ${errCount}件`;
+          document.getElementById('valWarnCount').textContent = `警告: ${warnCount}件`;
+
+          const list = document.getElementById('validationList');
+          list.innerHTML = '';
+
+          if (issues.length === 0) {
+            const li = document.createElement('li');
+            li.className = 'val-item';
+            li.style.background = 'var(--ink-green-light)';
+            li.style.border = '1.5px solid #9ccab3';
+            li.style.color = '#1b4731';
+            li.textContent = '✨ すべての登録データ（' + state.routes.length + '件）にエラー・警告はありません。';
+            list.appendChild(li);
+          } else {
+            issues.forEach(issue => {
+              const li = document.createElement('li');
+              li.className = `val-item ${issue.level}`;
+              const badgeText = issue.level === 'error' ? 'エラー' : '警告';
+              li.innerHTML = `<span><strong>[${badgeText}]</strong> ${escapeHtml(issue.message)}</span><span style="font-size:12px; text-decoration:underline; white-space:nowrap;">編集へ移動 →</span>`;
+              li.onclick = () => {
+                if (typeof issue.routeIndex === 'number' && state.routes[issue.routeIndex]) {
+                  loadRouteIntoForm(issue.routeIndex, true);
+                }
+              };
+              list.appendChild(li);
+            });
+          }
+
+          document.getElementById('validationPanel').classList.add('visible');
+        }
+
+        /* =========================================================================
+         * 8. Registered Routes Table Rendering
+         * ========================================================================= */
+        function renderRoutesTable() {
+          const tbody = document.getElementById('routesTableBody');
+          const query = document.getElementById('searchRoutesInput').value.trim().toLowerCase();
+          const opFilter = document.getElementById('filterOperatorType').value;
+          const sortMode = document.getElementById('sortRoutesSelect').value;
+
+          const issues = updateValidationSummaryBadge();
+          const issuesByRouteIdx = new Map();
+          issues.forEach(iss => {
+            if (!issuesByRouteIdx.has(iss.routeIndex)) issuesByRouteIdx.set(iss.routeIndex, []);
+            issuesByRouteIdx.get(iss.routeIndex).push(iss);
+          });
+
+          const uniqueRouteIds = new Set(state.routes.map(r => r.routeId).filter(Boolean));
+          document.getElementById('routeCountBadge').textContent = `${state.routes.length} 件`;
+          document.getElementById('routeGroupCountBadge').textContent = `${uniqueRouteIds.size} 系統 (routeId)`;
+          document.getElementById('mobileCountBadge').textContent = String(state.routes.length);
+
+          let indexed = state.routes.map((r, idx) => ({ r, idx }));
+
+          if (opFilter !== 'all') {
+            indexed = indexed.filter(item => item.r.operatorType === opFilter);
+          }
+
+          if (query) {
+            indexed = indexed.filter(({ r }) => {
+              const hay = `${r.id} ${r.routeId} ${r.name} ${r.operator} ${r.n05RouteGroupKey} ${r.historyNote}`.toLowerCase();
+              return hay.includes(query);
+            });
+          }
+
+          if (sortMode === 'routeId_year') {
+            indexed.sort((a, b) => {
+              const cmp = (a.r.routeId || '').localeCompare(b.r.routeId || '', 'ja');
+              if (cmp !== 0) return cmp;
+              return (a.r.validFrom ?? 9999) - (b.r.validFrom ?? 9999);
+            });
+          } else if (sortMode === 'year_asc') {
+            indexed.sort((a, b) => (a.r.validFrom ?? 9999) - (b.r.validFrom ?? 9999));
+          } else if (sortMode === 'name_asc') {
+            indexed.sort((a, b) => (a.r.name || '').localeCompare(b.r.name || '', 'ja'));
+          } else if (sortMode === 'added_desc') {
+            indexed.reverse();
+          }
+
+          if (indexed.length === 0) {
+            tbody.innerHTML = `<tr>
+              <td colspan="10" style="text-align:center; padding:28px; color:var(--ink-muted);">
+                ${state.routes.length === 0
+                  ? 'まだ路線データが登録されていません。左の地図で線路を描画して登録するか、既存の <code>pre1950_routes.geojson</code> を読み込んでください。'
+                  : '検索条件に一致する路線が見つかりません。'}
+              </td>
+            </tr>`;
+            return;
+          }
+
+          tbody.innerHTML = indexed
+            .map(({ r, idx }) => {
+              const rowIssues = issuesByRouteIdx.get(idx) || [];
+              const hasErr = rowIssues.some(i => i.level === 'error');
+              const hasWarn = rowIssues.some(i => i.level === 'warning');
+              let statusBadge = '<span class="badge badge-ok">OK</span>';
+              if (hasErr) {
+                statusBadge = `<span class="badge badge-err" title="${escapeHtml(rowIssues.map(i => i.message).join('\n'))}">エラー</span>`;
+              } else if (hasWarn) {
+                statusBadge = `<span class="badge badge-warn" title="${escapeHtml(rowIssues.map(i => i.message).join('\n'))}">警告</span>`;
+              }
+
+              const geomType = r.segments.length > 1 ? 'MultiLineString' : 'LineString';
+              const ptTotal = r.segments.reduce((acc, s) => acc + s.length, 0);
+              const openCloseStr = `${r.opened ?? '-'} / ${r.closed ?? '-'}`;
+              const isSelected = idx === state.editingRouteIndex;
+
+              return `<tr class="${isSelected ? 'selected-row' : ''}">
+                <td>${statusBadge}</td>
+                <td class="mono" style="font-size:12.5px;">${escapeHtml(r.id)}</td>
+                <td class="mono" style="font-size:12.5px; font-weight:700;">${escapeHtml(r.routeId)}</td>
+                <td><strong>${escapeHtml(r.name)}</strong></td>
+                <td>${escapeHtml(r.operator || '-')} <span class="badge badge-neutral">${escapeHtml(r.operatorType)}</span></td>
+                <td style="white-space:nowrap; font-weight:700;">${r.validFrom} – ${r.validTo}</td>
+                <td style="white-space:nowrap; font-size:13px; color:var(--ink-muted);">${openCloseStr}</td>
+                <td class="mono" style="font-size:12px; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(r.n05RouteGroupKey || '')}">
+                  ${r.n05RouteGroupKey ? escapeHtml(r.n05RouteGroupKey) : '<span style="color:var(--ink-muted);">(なし)</span>'}
+                </td>
+                <td style="white-space:nowrap; font-size:13px;">${geomType} (${ptTotal}点)</td>
+                <td style="white-space:nowrap;">
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-sm btn-primary" data-action="edit" data-idx="${idx}">✏️ 編集</button>
+                    <button type="button" class="btn btn-sm" data-action="zoom" data-idx="${idx}" title="地図でこの路線を表示">📍 地図</button>
+                    <button type="button" class="btn btn-sm btn-danger" data-action="delete" data-idx="${idx}" title="削除">🗑️</button>
+                  </div>
+                </td>
+              </tr>`;
+            })
+            .join('');
+        }
+
+        /* =========================================================================
+         * 9. GeoJSON Import & Export (pre1950_routes.geojson)
+         * ========================================================================= */
+        function parsePre1950Feature(feature, fallbackIdx) {
+          if (!feature || feature.type !== 'Feature' || !feature.geometry) {
+            throw new Error(`Feature #${fallbackIdx + 1} が不正なGeoJSON Feature形式です。`);
+          }
+
+          const geom = feature.geometry;
+          let segments = [];
+
+          if (geom.type === 'LineString') {
+            if (!Array.isArray(geom.coordinates)) {
+              throw new Error(`Feature #${fallbackIdx + 1} の LineString 座標が配列ではありません。`);
+            }
+            segments = [geom.coordinates.map(pt => [Number(pt[0]), Number(pt[1])])];
+          } else if (geom.type === 'MultiLineString') {
+            if (!Array.isArray(geom.coordinates)) {
+              throw new Error(`Feature #${fallbackIdx + 1} の MultiLineString 座標が配列ではありません。`);
+            }
+            segments = geom.coordinates.map(line => line.map(pt => [Number(pt[0]), Number(pt[1])]));
+          } else {
+            throw new Error(`Feature #${fallbackIdx + 1} の geometry.type (${geom.type}) は非対応です（LineString または MultiLineString のみ対応）。`);
+          }
+
+          const p = feature.properties || {};
+          const knownKeys = new Set([
+            'id', 'routeId', 'name', 'operator', 'operatorType',
+            'validFrom', 'validTo', 'opened', 'closed',
+            'n05RouteGroupKey', 'historyNote',
+            'sourceInfo', 'sourceUrl', 'confidence'
+          ]);
+          const extraProps = {};
+          Object.keys(p).forEach(k => {
+            if (!knownKeys.has(k)) {
+              extraProps[k] = p[k];
+            }
+          });
+
+          return {
+            id: p.id !== undefined && p.id !== null ? String(p.id) : `imported-${fallbackIdx + 1}`,
+            routeId: p.routeId !== undefined && p.routeId !== null ? String(p.routeId) : '',
+            name: p.name !== undefined && p.name !== null ? String(p.name) : '',
+            operator: p.operator !== undefined && p.operator !== null ? String(p.operator) : '',
+            operatorType: ['jr', 'jnr', 'ministry', 'other'].includes(p.operatorType) ? p.operatorType : 'other',
+            validFrom: p.validFrom !== undefined && p.validFrom !== null && p.validFrom !== '' ? Number(p.validFrom) : null,
+            validTo: p.validTo !== undefined && p.validTo !== null && p.validTo !== '' ? Number(p.validTo) : null,
+            opened: p.opened !== undefined && p.opened !== null && p.opened !== '' ? Number(p.opened) : null,
+            closed: p.closed !== undefined && p.closed !== null && p.closed !== '' ? Number(p.closed) : null,
+            n05RouteGroupKey: p.n05RouteGroupKey !== undefined && p.n05RouteGroupKey !== null ? String(p.n05RouteGroupKey) : '',
+            historyNote: p.historyNote !== undefined && p.historyNote !== null ? String(p.historyNote) : '',
+            sourceInfo: p.sourceInfo !== undefined && p.sourceInfo !== null ? String(p.sourceInfo) : '',
+            sourceUrl: p.sourceUrl !== undefined && p.sourceUrl !== null ? String(p.sourceUrl) : '',
+            confidence: p.confidence !== undefined && p.confidence !== null ? String(p.confidence) : '',
+            segments: segments,
+            _extraProps: extraProps
+          };
+        }
+
+        function handlePre1950FileSelect(file) {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            try {
+              const json = JSON.parse(e.target.result);
+              if (!json || json.type !== 'FeatureCollection' || !Array.isArray(json.features)) {
+                throw new Error('ルート要素が GeoJSON FeatureCollection ではありません。');
+              }
+              const parsedRoutes = json.features.map((f, idx) => parsePre1950Feature(f, idx));
+
+              if (state.routes.length === 0) {
+                state.routes = parsedRoutes;
+                finishImport(parsedRoutes.length, false);
+              } else {
+                state.pendingImportFeatures = parsedRoutes;
+                document.getElementById('importSummaryText').textContent =
+                  `ファイル「${file.name}」から ${parsedRoutes.length} 件の路線データを読み込みました（現在の作業中データ: ${state.routes.length} 件）。`;
+                openModal('importModal');
+              }
+            } catch (err) {
+              alert('GeoJSONの読み込みに失敗しました：\n' + err.message);
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+        }
+
+        function finishImport(count, appended) {
+          saveToLocalStorage();
+          updateExistingRouteIdDatalist();
+          resetFormToNew();
+          if (state.routes.length > 0) {
+            const allSegs = [];
+            state.routes.forEach(r => r.segments.forEach(s => allSegs.push(s)));
+            zoomToSegments(allSegs);
+          }
+          updateValidationSummaryBadge();
+          showToast(
+            appended
+              ? `${count} 件の路線を既存データに追加しました（合計 ${state.routes.length} 件）`
+              : `${count} 件の路線データを読み込みました`,
+            'success'
+          );
+        }
+
+        function buildExportFeatureCollection() {
+          const features = state.routes.map(r => {
+            const cleanedSegments = r.segments
+              .map(seg => seg.map(pt => [roundCoord(pt[0]), roundCoord(pt[1])]))
+              .filter(seg => seg.length > 0);
+
+            const geometry =
+              cleanedSegments.length > 1
+                ? {
+                    type: 'MultiLineString',
+                    coordinates: cleanedSegments
+                  }
+                : {
+                    type: 'LineString',
+                    coordinates: cleanedSegments[0] || []
+                  };
+
+            const props = {
+              ...(r._extraProps || {}),
+              id: r.id,
+              routeId: r.routeId,
+              name: r.name,
+              operator: r.operator || '',
+              operatorType: r.operatorType || 'other',
+              validFrom: r.validFrom,
+              validTo: r.validTo
+            };
+
+            if (r.opened !== null && r.opened !== undefined && !isNaN(r.opened)) {
+              props.opened = r.opened;
+            }
+            if (r.closed !== null && r.closed !== undefined && !isNaN(r.closed)) {
+              props.closed = r.closed;
+            }
+            if (r.n05RouteGroupKey) {
+              props.n05RouteGroupKey = r.n05RouteGroupKey;
+            }
+            props.historyNote = r.historyNote || '';
+
+            if (r.sourceInfo) props.sourceInfo = r.sourceInfo;
+            if (r.sourceUrl) props.sourceUrl = r.sourceUrl;
+            if (r.confidence) props.confidence = r.confidence;
+
+            return {
+              type: 'Feature',
+              properties: props,
+              geometry: geometry
+            };
+          });
+
+          return {
+            type: 'FeatureCollection',
+            features: features
+          };
+        }
+
+        function exportPre1950GeoJSON() {
+          if (state.routes.length === 0) {
+            showToast('書き出す路線データが0件です。先に路線を登録してください。', 'warning');
+            return;
+          }
+
+          const issues = validateAllRoutes();
+          const errors = issues.filter(i => i.level === 'error');
+          if (errors.length > 0) {
+            openValidationPanel();
+            const proceed = confirm(
+              `${errors.length} 件の必須項目・整合性エラーが見つかりました。\n` +
+              `エラーを修正してから書き出すことを推奨しますが、このまま pre1950_routes.geojson をダウンロードしますか？`
+            );
+            if (!proceed) return;
+          }
+
+          const fc = buildExportFeatureCollection();
+          const jsonStr = JSON.stringify(fc, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/geo+json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'pre1950_routes.geojson';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          showToast(`pre1950_routes.geojson（${state.routes.length}件）を書き出しました`, 'success');
+        }
+
+        /* =========================================================================
+         * 10. N05-25 GeoJSON Loading & Candidate Filtering
+         * ========================================================================= */
+        function handleN05FileSelect(file) {
+          if (!file) return;
+          showToast(`N05ファイル「${file.name}」を解析しています...`, 'info');
+
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            try {
+              const json = JSON.parse(e.target.result);
+              if (!json || json.type !== 'FeatureCollection' || !Array.isArray(json.features)) {
+                throw new Error('N05ファイルが GeoJSON FeatureCollection 形式ではありません。');
+              }
+
+              const groupMap = new Map();
+              json.features.forEach(f => {
+                if (!f || !f.properties) return;
+                const p = f.properties;
+                const key = buildN05RouteGroupKey(p);
+                if (!groupMap.has(key)) {
+                  groupMap.set(key, {
+                    routeGroupKey: key,
+                    routeName: p.N05_002 ?? '(路線名なし)',
+                    operator: p.N05_003 ?? '(運営会社なし)',
+                    operatorTypeCode: p.N05_001 !== undefined && p.N05_001 !== null ? String(p.N05_001) : '',
+                    relationshipId: extractN05RelationshipId(p),
+                    sectionCount: 0,
+                    geometries: []
+                  });
+                }
+                const entry = groupMap.get(key);
+                entry.sectionCount++;
+                if (f.geometry && entry.geometries.length < 300) {
+                  entry.geometries.push(f.geometry);
+                }
+              });
+
+              state.n05Groups = Array.from(groupMap.values()).sort((a, b) =>
+                a.routeName.localeCompare(b.routeName, 'ja')
+              );
+
+              document.getElementById('n05StatusBadge').textContent = `N05読込済 (${state.n05Groups.length}系統)`;
+              document.getElementById('n05StatusBadge').className = 'badge badge-ok';
+              document.getElementById('n05SummaryText').innerHTML =
+                `<strong>${escapeHtml(file.name)}</strong> から <strong>${json.features.length.toLocaleString()}</strong> 区間を読み込み、<strong>${state.n05Groups.length.toLocaleString()}</strong> 系統のN05路線候補を生成しました。`;
+
+              renderN05Candidates('');
+              openModal('n05Modal');
+              showToast(`N05路線候補 ${state.n05Groups.length} 系統を読み込みました`, 'success');
+            } catch (err) {
+              alert('N05ファイルの読み込みに失敗しました：\n' + err.message);
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+        }
+
+        function renderN05Candidates(searchQuery) {
+          const listEl = document.getElementById('n05CandidateList');
+          if (state.n05Groups.length === 0) {
+            listEl.innerHTML = `<div style="padding:24px; text-align:center; color:var(--ink-muted);">N05 GeoJSONファイルがまだ読み込まれていません。</div>`;
+            return;
+          }
+
+          const q = searchQuery.trim().toLowerCase();
+          const filtered = q
+            ? state.n05Groups.filter(g =>
+                `${g.routeName} ${g.operator} ${g.relationshipId} ${g.routeGroupKey}`.toLowerCase().includes(q)
+              )
+            : state.n05Groups;
+
+          const displayItems = filtered.slice(0, 150);
+          if (displayItems.length === 0) {
+            listEl.innerHTML = `<div style="padding:24px; text-align:center; color:var(--ink-muted);">条件に一致するN05路線が見つかりません。</div>`;
+            return;
+          }
+
+          listEl.innerHTML = displayItems
+            .map((g, idx) => {
+              const opTypeLabel = N05_OP_TYPE_LABELS[g.operatorTypeCode] || (g.operatorTypeCode ? `種別:${g.operatorTypeCode}` : '');
+              return `<div class="n05-item">
+                <div style="flex:1; min-width:220px;">
+                  <div>
+                    <strong>${escapeHtml(g.routeName)}</strong>
+                    <span style="color:var(--ink-muted); font-size:13px;"> / ${escapeHtml(g.operator)}</span>
+                    ${opTypeLabel ? `<span class="badge badge-neutral">${escapeHtml(opTypeLabel)}</span>` : ''}
+                    ${g.relationshipId ? `<span class="badge badge-info">関係ID: ${escapeHtml(g.relationshipId)}</span>` : '<span class="badge badge-neutral">関係IDなし</span>'}
+                  </div>
+                  <div class="mono" style="font-size:12px; color:var(--ink-main); margin-top:4px; word-break:break-all;">
+                    ${escapeHtml(g.routeGroupKey)}
+                  </div>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn btn-sm" data-n05-preview="${idx}">地図確認</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-n05-select="${idx}">この路線を選択</button>
+                </div>
+              </div>`;
+            })
+            .join('');
+
+          if (filtered.length > 150) {
+            listEl.innerHTML += `<div style="padding:10px 14px; font-size:13px; color:var(--ink-muted); background:var(--bg-paper-alt);">
+              他 ${filtered.length - 150} 件の候補があります。路線名や会社名で絞り込んでください。
+            </div>`;
+          }
+
+          listEl.querySelectorAll('[data-n05-select]').forEach(btn => {
+            btn.onclick = () => {
+              const g = displayItems[Number(btn.getAttribute('data-n05-select'))];
+              document.getElementById('fieldN05Key').value = g.routeGroupKey;
+              state.n05SelectedGroup = g;
+              state.showN05Overlay = true;
+              renderN05Overlay();
+              closeModal('n05Modal');
+              showToast(`N05接続キー「${g.routeGroupKey}」を設定しました`, 'success');
+            };
+          });
+
+          listEl.querySelectorAll('[data-n05-preview]').forEach(btn => {
+            btn.onclick = () => {
+              const g = displayItems[Number(btn.getAttribute('data-n05-preview'))];
+              state.n05SelectedGroup = g;
+              state.showN05Overlay = true;
+              renderN05Overlay();
+              const latLngs = [];
+              g.geometries.forEach(geom => {
+                if (geom.type === 'LineString') {
+                  geom.coordinates.forEach(c => latLngs.push([c[1], c[0]]));
+                } else if (geom.type === 'MultiLineString') {
+                  geom.coordinates.forEach(line => line.forEach(c => latLngs.push([c[1], c[0]])));
+                }
+              });
+              if (latLngs.length > 0) {
+                map.fitBounds(L.latLngBounds(latLngs), { padding: [40, 40] });
+              }
+              closeModal('n05Modal');
+              showToast(`「${g.routeName}」のN05線形を地図に紫色の破線で表示しました`, 'info');
+            };
+          });
+        }
+
+        /* =========================================================================
+         * 11. Modals & Sample Data
+         * ========================================================================= */
+        function openModal(id) {
+          document.getElementById(id).classList.add('open');
+        }
+
+        function closeModal(id) {
+          document.getElementById(id).classList.remove('open');
+        }
+
+        function loadSampleRoutes() {
+          const samples = [
+            {
+              id: 'pre1950-tokaido-gotemba-1889',
+              routeId: 'tokaido-main',
+              name: '東海道線（御殿場経由旧線）',
+              operator: '鉄道省',
+              operatorType: 'ministry',
+              validFrom: 1889,
+              validTo: 1934,
+              opened: 1889,
+              closed: null,
+              n05RouteGroupKey: 'n05-name-東海道本線-operator-日本国有鉄道',
+              historyNote: '1889年（明治22年）全通時の国府津〜御殿場〜沼津間ルート。1934年丹那トンネル開通に伴い御殿場線へ分離。',
+              sourceInfo: '日本国有鉄道百年史',
+              sourceUrl: '',
+              confidence: 'high',
+              segments: [
+                [
+                  [139.2144, 35.2809],
+                  [139.1419, 35.3442],
+                  [138.9956, 35.3622],
+                  [138.9347, 35.3003],
+                  [138.9125, 35.1889],
+                  [138.8601, 35.1032]
+                ]
+              ],
+              _extraProps: {}
+            },
+            {
+              id: 'pre1950-tokaido-tanna-1934',
+              routeId: 'tokaido-main',
+              name: '東海道本線（熱海・丹那トンネル経由新線）',
+              operator: '鉄道省',
+              operatorType: 'ministry',
+              validFrom: 1934,
+              validTo: 1949,
+              opened: 1934,
+              closed: null,
+              n05RouteGroupKey: 'n05-name-東海道本線-operator-日本国有鉄道',
+              historyNote: '1934年（昭和9年）12月1日、丹那トンネル開通により熱海〜三島〜沼津間が東海道本線に編入。',
+              sourceInfo: '日本国有鉄道百年史',
+              sourceUrl: '',
+              confidence: 'high',
+              segments: [
+                [
+                  [139.2144, 35.2809],
+                  [139.1558, 35.2564],
+                  [139.0777, 35.1036],
+                  [138.9108, 35.1264],
+                  [138.8601, 35.1032]
+                ]
+              ],
+              _extraProps: {}
+            }
+          ];
+
+          const existingIds = new Set(state.routes.map(r => r.id));
+          let added = 0;
+          samples.forEach(s => {
+            if (!existingIds.has(s.id)) {
+              state.routes.push(s);
+              added++;
+            }
+          });
+
+          if (added === 0) {
+            showToast('サンプルデータは既に追加されています', 'info');
+            return;
+          }
+
+          saveToLocalStorage();
+          updateExistingRouteIdDatalist();
+          renderRegisteredRoutes();
+          renderRoutesTable();
+          zoomToSegments(samples[0].segments);
+          showToast(`東海道本線（旧線・新線付け替えサンプル）${added}件を追加しました`, 'success');
+        }
+
+        /* =========================================================================
+         * 12. Event Bindings
+         * ========================================================================= */
+        document.getElementById('inputPre1950File').addEventListener('change', (e) => {
+          handlePre1950FileSelect(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        document.getElementById('inputN05File').addEventListener('change', (e) => {
+          handleN05FileSelect(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        document.getElementById('inputN05FileModal').addEventListener('change', (e) => {
+          handleN05FileSelect(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        document.getElementById('btnValidateAll').addEventListener('click', openValidationPanel);
+        document.getElementById('btnCloseValidation').addEventListener('click', () => {
+          document.getElementById('validationPanel').classList.remove('visible');
+        });
+
+        document.getElementById('btnExportGeoJSON').addEventListener('click', exportPre1950GeoJSON);
+
+        document.querySelectorAll('#mobileTabs .mobile-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#mobileTabs .mobile-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const tab = btn.getAttribute('data-tab');
+            document.getElementById('workspace').setAttribute('data-mobile-view', tab);
+            setTimeout(() => map.invalidateSize(), 100);
+          });
+        });
+
+        document.getElementById('baseMapSelect').addEventListener('change', (e) => {
+          const selected = e.target.value;
+          Object.values(baseLayers).forEach(layer => map.removeLayer(layer));
+          if (baseLayers[selected]) {
+            baseLayers[selected].addTo(map);
+          }
+        });
+
+        document.getElementById('mapYearMode').addEventListener('change', (e) => {
+          document.getElementById('mapFilterYear').disabled = e.target.value !== 'year';
+          renderRegisteredRoutes();
+        });
+
+        document.getElementById('mapFilterYear').addEventListener('input', renderRegisteredRoutes);
+
+        document.getElementById('btnModeDraw').addEventListener('click', () => setMapMode('draw'));
+        document.getElementById('btnModeEdit').addEventListener('click', () => setMapMode('edit'));
+        document.getElementById('btnModeSelect').addEventListener('click', () => setMapMode('select'));
+
+        document.getElementById('btnAddSegment').addEventListener('click', () => {
+          pushUndoSnapshot();
+          state.segments.push([]);
+          state.activeSegmentIndex = state.segments.length - 1;
+          setMapMode('draw');
+          renderActiveGeometry();
+          showToast(`線分 ${state.segments.length} を追加しました。地図をクリックして描画してください。`, 'info');
+        });
+
+        document.getElementById('btnUndoVertex').addEventListener('click', () => {
+          if (state.undoStack.length === 0) {
+            showToast('これ以上戻せる操作履歴がありません', 'warning');
+            return;
+          }
+          state.segments = state.undoStack.pop();
+          if (state.segments.length === 0) state.segments = [[]];
+          state.activeSegmentIndex = Math.min(state.activeSegmentIndex, state.segments.length - 1);
+          state.selectedVertex = null;
+          renderActiveGeometry();
+        });
+
+        document.getElementById('btnDeleteSelectedVertex').addEventListener('click', () => {
+          if (!state.selectedVertex) {
+            showToast('削除したい頂点を先にクリックして選択してください', 'warning');
+            return;
+          }
+          deleteVertexAt(state.selectedVertex.segIdx, state.selectedVertex.ptIdx);
+        });
+
+        document.getElementById('btnClearDrawing').addEventListener('click', () => {
+          const hasPts = state.segments.some(s => s.length > 0);
+          if (!hasPts) return;
+          if (!confirm('現在編集中の線路座標をすべてクリアしますか？')) return;
+          pushUndoSnapshot();
+          state.segments = [[]];
+          state.activeSegmentIndex = 0;
+          state.selectedVertex = null;
+          renderActiveGeometry();
+        });
+
+        document.getElementById('btnToggleN05Layer').addEventListener('click', () => {
+          state.showN05Overlay = !state.showN05Overlay;
+          renderN05Overlay();
+        });
+
+        document.getElementById('btnCoordModal').addEventListener('click', () => {
+          const nonEmpty = state.segments.filter(s => s.length > 0);
+          const payload = nonEmpty.length > 1 ? nonEmpty : (nonEmpty[0] || []);
+          document.getElementById('coordJsonTextarea').value = JSON.stringify(payload, null, 2);
+          document.getElementById('coordJsonError').style.display = 'none';
+          openModal('coordModal');
+        });
+
+        document.getElementById('btnSwapLatLng').addEventListener('click', () => {
+          try {
+            const parsed = JSON.parse(document.getElementById('coordJsonTextarea').value);
+            if (!Array.isArray(parsed) || parsed.length === 0) return;
+            const isMulti = Array.isArray(parsed[0]) && Array.isArray(parsed[0][0]);
+            const swapped = isMulti
+              ? parsed.map(seg => seg.map(pt => [pt[1], pt[0]]))
+              : parsed.map(pt => [pt[1], pt[0]]);
+            document.getElementById('coordJsonTextarea').value = JSON.stringify(swapped, null, 2);
+            showToast('緯度・経度の順番を入れ替えました', 'info');
+          } catch (e) {
+            document.getElementById('coordJsonError').textContent = 'JSON形式が不正です: ' + e.message;
+            document.getElementById('coordJsonError').style.display = 'block';
+          }
+        });
+
+        document.getElementById('btnApplyCoordJson').addEventListener('click', () => {
+          const errEl = document.getElementById('coordJsonError');
+          try {
+            const parsed = JSON.parse(document.getElementById('coordJsonTextarea').value);
+            if (!Array.isArray(parsed)) {
+              throw new Error('配列形式で入力してください。');
+            }
+            let newSegments = [];
+            if (parsed.length === 0) {
+              newSegments = [[]];
+            } else if (Array.isArray(parsed[0]) && typeof parsed[0][0] === 'number') {
+              newSegments = [parsed.map(pt => {
+                if (!Array.isArray(pt) || pt.length < 2 || isNaN(Number(pt[0])) || isNaN(Number(pt[1]))) {
+                  throw new Error('各座標は [経度, 緯度] の数値ペアである必要があります。');
+                }
+                return [roundCoord(pt[0]), roundCoord(pt[1])];
+              })];
+            } else if (Array.isArray(parsed[0]) && Array.isArray(parsed[0][0])) {
+              newSegments = parsed.map(seg =>
+                seg.map(pt => {
+                  if (!Array.isArray(pt) || pt.length < 2 || isNaN(Number(pt[0])) || isNaN(Number(pt[1]))) {
+                    throw new Error('各座標は [経度, 緯度] の数値ペアである必要があります。');
+                  }
+                  return [roundCoord(pt[0]), roundCoord(pt[1])];
+                })
+              );
+            } else {
+              throw new Error('LineString または MultiLineString の座標配列構造と一致しません。');
+            }
+
+            pushUndoSnapshot();
+            state.segments = newSegments;
+            state.activeSegmentIndex = 0;
+            state.selectedVertex = null;
+            renderActiveGeometry();
+            zoomToSegments(state.segments);
+            closeModal('coordModal');
+            showToast('座標配列を反映しました', 'success');
+          } catch (e) {
+            errEl.textContent = e.message;
+            errEl.style.display = 'block';
+          }
+        });
+
+        document.getElementById('btnNewRoute').addEventListener('click', resetFormToNew);
+        document.getElementById('btnResetForm').addEventListener('click', resetFormToNew);
+        document.getElementById('btnCloneTransition').addEventListener('click', cloneForNextTransition);
+        document.getElementById('btnSaveRoute').addEventListener('click', saveCurrentRoute);
+
+        document.getElementById('btnDeleteCurrentRoute').addEventListener('click', () => {
+          if (state.editingRouteIndex >= 0) {
+            deleteRouteAt(state.editingRouteIndex);
+          }
+        });
+
+        document.getElementById('btnAutoId').addEventListener('click', () => {
+          const routeId = document.getElementById('fieldRouteId').value.trim();
+          const validFrom = document.getElementById('fieldValidFrom').value.trim();
+          const hint = [routeId, validFrom].filter(Boolean).join('-');
+          document.getElementById('fieldId').value = generateUniqueId(hint);
+        });
+
+        document.getElementById('btnSet1949').addEventListener('click', () => {
+          document.getElementById('fieldValidTo').value = '1949';
+        });
+
+        document.getElementById('fieldRouteId').addEventListener('input', updateSameRouteTimeline);
+
+        document.getElementById('btnOpenN05Modal').addEventListener('click', () => {
+          const currentName = document.getElementById('fieldName').value.trim();
+          const searchInput = document.getElementById('n05SearchInput');
+          if (currentName && !searchInput.value) {
+            searchInput.value = currentName.replace(/（.*?）/g, '');
+          }
+          renderN05Candidates(searchInput.value);
+          openModal('n05Modal');
+        });
+
+        document.getElementById('n05SearchInput').addEventListener('input', (e) => {
+          renderN05Candidates(e.target.value);
+        });
+
+        document.getElementById('btnClearN05Key').addEventListener('click', () => {
+          document.getElementById('fieldN05Key').value = '';
+          state.n05SelectedGroup = null;
+          state.showN05Overlay = false;
+          renderN05Overlay();
+          closeModal('n05Modal');
+          showToast('N05接続キーを空欄にしました', 'info');
+        });
+
+        function refreshKeyBuilderPreview() {
+          const preview = buildN05RouteGroupKey({
+            N05_002: document.getElementById('kbRouteName').value,
+            N05_003: document.getElementById('kbOperator').value,
+            N05_006: document.getElementById('kbRelId').value
+          });
+          document.getElementById('kbPreview').value = preview;
+        }
+
+        document.getElementById('btnOpenKeyBuilder').addEventListener('click', () => {
+          document.getElementById('kbRouteName').value = document.getElementById('fieldName').value.trim();
+          document.getElementById('kbOperator').value = document.getElementById('fieldOperator').value.trim();
+          document.getElementById('kbRelId').value = '';
+          refreshKeyBuilderPreview();
+          openModal('keyBuilderModal');
+        });
+
+        ['kbRouteName', 'kbOperator', 'kbRelId'].forEach(id => {
+          document.getElementById(id).addEventListener('input', refreshKeyBuilderPreview);
+        });
+
+        document.getElementById('btnApplyBuiltKey').addEventListener('click', () => {
+          const key = document.getElementById('kbPreview').value;
+          document.getElementById('fieldN05Key').value = key;
+          closeModal('keyBuilderModal');
+          showToast(`計算したキー「${key}」を反映しました`, 'success');
+        });
+
+        document.getElementById('btnImportAppend').addEventListener('click', () => {
+          if (!state.pendingImportFeatures) return;
+          const count = state.pendingImportFeatures.length;
+          state.routes.push(...state.pendingImportFeatures);
+          state.pendingImportFeatures = null;
+          closeModal('importModal');
+          finishImport(count, true);
+        });
+
+        document.getElementById('btnImportReplace').addEventListener('click', () => {
+          if (!state.pendingImportFeatures) return;
+          const count = state.pendingImportFeatures.length;
+          state.routes = state.pendingImportFeatures;
+          state.pendingImportFeatures = null;
+          closeModal('importModal');
+          finishImport(count, false);
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) {
+              backdrop.classList.remove('open');
+            }
+          });
+        });
+
+        document.getElementById('searchRoutesInput').addEventListener('input', renderRoutesTable);
+        document.getElementById('filterOperatorType').addEventListener('change', renderRoutesTable);
+        document.getElementById('sortRoutesSelect').addEventListener('change', renderRoutesTable);
+
+        document.getElementById('routesTableBody').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const idx = Number(btn.getAttribute('data-idx'));
+          if (action === 'edit') {
+            loadRouteIntoForm(idx, true);
+          } else if (action === 'zoom') {
+            const r = state.routes[idx];
+            if (r) zoomToSegments(r.segments);
+          } else if (action === 'delete') {
+            deleteRouteAt(idx);
+          }
+        });
+
+        document.getElementById('btnLoadSampleData').addEventListener('click', loadSampleRoutes);
+
+        document.getElementById('btnClearAllData').addEventListener('click', () => {
+          if (state.routes.length === 0) return;
+          if (!confirm(`登録済みの全 ${state.routes.length} 件のデータを削除して初期化しますか？（この操作は取り消せません）`)) {
+            return;
+          }
+          state.routes = [];
+          saveToLocalStorage();
+          updateExistingRouteIdDatalist();
+          resetFormToNew();
+          updateValidationSummaryBadge();
+          showToast('全データを初期化しました', 'info');
+        });
+
+        document.addEventListener('keydown', (e) => {
+          const tag = document.activeElement?.tagName;
+          const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+          if (isTyping) return;
+
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+            e.preventDefault();
+            document.getElementById('btnUndoVertex').click();
+          } else if (e.key === 'Delete' || e.key === 'Backspace') {
+            if (state.selectedVertex) {
+              e.preventDefault();
+              deleteVertexAt(state.selectedVertex.segIdx, state.selectedVertex.ptIdx);
+            }
+          }
+        });
+
+        /* =========================================================================
+         * 13. Boot Application
+         * ========================================================================= */
+        loadFromLocalStorage();
+        updateExistingRouteIdDatalist();
+        resetFormToNew();
+        updateValidationSummaryBadge();
+
+        if (state.routes.length > 0) {
+          const allSegs = [];
+          state.routes.forEach(r => r.segments.forEach(s => allSegs.push(s)));
+          zoomToSegments(allSegs);
+          showToast(`前回の作業データ（${state.routes.length}件）を復元しました`, 'info');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
