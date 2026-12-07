@@ -985,53 +985,116 @@
               🗾 旧版地形図重ね合わせ:
               <select id="overlayMapSelect" class="form-control" style="min-height:36px; padding:3px 8px; font-size:13px; width:auto;">
                 <option value="none">重ね合わせなし</option>
-                <optgroup label="── 戦前空中写真・迅速測図 ──">
+                <optgroup label="── 全国対応（地形・廃線跡判読） ──">
+                  <option value="gsi_relief">国土地理院 色別標高図 (全国・築堤/旧線跡判読)</option>
+                  <option value="gsi_hillshade">国土地理院 陰影起伏図 (全国・地形陰影)</option>
+                </optgroup>
+                <optgroup label="── 戦前空中写真・迅速測図・低湿地 ──">
                   <option value="gsi_riku1936">国土地理院 戦前空中写真 (1936–1942年・東京/大阪等)</option>
                   <option value="naro_rapid">迅速測図: 関東平野 明治前期 (1880–1886年)</option>
                   <option value="gsi_meiji_wetland">国土地理院 明治期の低湿地 (旧版地形図判読)</option>
                 </optgroup>
                 <optgroup label="── 首都圏・関東（今昔マップ） ──">
+                  <option value="kj_tokyo_1944">首都圏 終戦前後 (1944–1954年)</option>
                   <option value="kj_tokyo_1927">首都圏 昭和戦前 (1927–1939年)</option>
                   <option value="kj_tokyo_1917">首都圏 大正期 (1917–1924年)</option>
                   <option value="kj_tokyo_1896">首都圏 明治中期 (1896–1909年)</option>
                 </optgroup>
                 <optgroup label="── 京阪神・中京圏（今昔マップ） ──">
+                  <option value="kj_keihanshin_1947">京阪神 終戦直後 (1947–1953年)</option>
                   <option value="kj_keihanshin_1932">京阪神 昭和戦前 (1932–1935年)</option>
                   <option value="kj_keihanshin_1922">京阪神 大正期 (1922–1923年)</option>
                   <option value="kj_keihanshin_1892">京阪神 明治中期 (1892–1910年)</option>
+                  <option value="kj_chukyo_1947">中京圏 終戦直後 (1947–1955年)</option>
                   <option value="kj_chukyo_1932">中京圏 昭和戦前 (1932年)</option>
                   <option value="kj_chukyo_1920">中京圏 大正期 (1920年)</option>
                   <option value="kj_chukyo_1890">中京圏 明治中期 (1890–1891年)</option>
                 </optgroup>
-                <optgroup label="── 北海道・東北・北陸・東海（明治〜戦前） ──">
+                <optgroup label="── 北海道・東北（明治〜戦前） ──">
                   <option value="kj_sapporo_01">札幌 昭和戦前 (1935年)</option>
                   <option value="kj_sapporo_00">札幌 明治期 (1896年)</option>
+                  <option value="kj_hakodate_01">函館 大正〜戦前 (1916–1928年)</option>
+                  <option value="kj_hakodate_00">函館 明治期 (1896年)</option>
+                  <option value="kj_asahikawa_01">旭川 昭和戦前 (1935–1938年)</option>
+                  <option value="kj_asahikawa_00">旭川 大正期 (1917–1921年)</option>
+                  <option value="kj_aomori_01">青森 昭和戦前 (1934–1938年)</option>
+                  <option value="kj_aomori_00">青森 明治〜大正 (1912–1914年)</option>
+                  <option value="kj_morioka_01">盛岡 昭和戦前 (1932–1938年)</option>
+                  <option value="kj_morioka_00">盛岡 明治〜大正 (1911–1913年)</option>
                   <option value="kj_sendai_01">仙台 昭和戦前 (1928–1931年)</option>
                   <option value="kj_sendai_00">仙台 明治期 (1906–1909年)</option>
+                  <option value="kj_akita_01">秋田 昭和戦前 (1933年)</option>
+                  <option value="kj_akita_00">秋田 明治〜大正 (1912年)</option>
+                  <option value="kj_yamagata_01">山形 昭和戦前 (1933–1934年)</option>
+                  <option value="kj_yamagata_00">山形 明治〜大正 (1911–1914年)</option>
+                  <option value="kj_koriyama_01">郡山・福島 昭和戦前 (1931–1936年)</option>
+                  <option value="kj_koriyama_00">郡山・福島 明治期 (1908–1911年)</option>
+                </optgroup>
+                <optgroup label="── 甲信越・北陸・東海（明治〜戦前） ──">
                   <option value="kj_niigata_01">新潟 昭和戦前 (1928–1931年)</option>
                   <option value="kj_niigata_00">新潟 明治期 (1911年)</option>
+                  <option value="kj_toyama_01">富山 昭和戦前 (1930年)</option>
+                  <option value="kj_toyama_00">富山 明治期 (1909–1910年)</option>
                   <option value="kj_kanazawa_01">金沢 昭和戦前 (1930年)</option>
                   <option value="kj_kanazawa_00">金沢 明治期 (1909年)</option>
+                  <option value="kj_fukui_01">福井 昭和戦前 (1930–1932年)</option>
+                  <option value="kj_fukui_00">福井 明治期 (1909–1910年)</option>
+                  <option value="kj_kofu_01">甲府 大正〜戦前 (1925–1932年)</option>
+                  <option value="kj_kofu_00">甲府 明治期 (1905–1907年)</option>
+                  <option value="kj_nagano_01">長野 昭和戦前 (1930–1932年)</option>
+                  <option value="kj_nagano_00">長野 明治期 (1910–1912年)</option>
+                  <option value="kj_matsumoto_01">松本 昭和戦前 (1930–1933年)</option>
+                  <option value="kj_matsumoto_00">松本 明治期 (1910–1912年)</option>
                   <option value="kj_shizuoka_01">静岡 大正〜戦前 (1915–1938年)</option>
                   <option value="kj_shizuoka_00">静岡 明治期 (1888–1896年)</option>
+                  <option value="kj_hamamatsu_01">浜松 大正〜戦前 (1916–1931年)</option>
+                  <option value="kj_hamamatsu_00">浜松 明治期 (1889–1890年)</option>
                 </optgroup>
-                <optgroup label="── 中国・九州（明治〜戦前） ──">
+                <optgroup label="── 近畿周辺・中国・四国（明治〜戦前） ──">
+                  <option value="kj_wakayama_01">和歌山 大正〜戦前 (1922–1932年)</option>
+                  <option value="kj_wakayama_00">和歌山 明治期 (1894–1910年)</option>
+                  <option value="kj_tottori_01">鳥取 昭和戦前 (1931年)</option>
+                  <option value="kj_tottori_00">鳥取 明治期 (1899–1900年)</option>
+                  <option value="kj_matsue_01">松江 昭和戦前 (1932年)</option>
+                  <option value="kj_matsue_00">松江 明治期 (1898–1899年)</option>
                   <option value="kj_okayama_01">岡山 昭和戦前 (1926–1931年)</option>
                   <option value="kj_okayama_00">岡山 明治期 (1895–1900年)</option>
                   <option value="kj_hiroshima_01">広島 大正〜戦前 (1925–1939年)</option>
                   <option value="kj_hiroshima_00">広島 明治期 (1898–1901年)</option>
+                  <option value="kj_shimonoseki_01">下関・門司 大正〜戦前 (1922–1938年)</option>
+                  <option value="kj_shimonoseki_00">下関・門司 明治期 (1900年)</option>
+                  <option value="kj_tokushima_01">徳島 昭和戦前 (1927–1932年)</option>
+                  <option value="kj_tokushima_00">徳島 明治期 (1896–1897年)</option>
+                  <option value="kj_takamatsu_01">高松 昭和戦前 (1927–1931年)</option>
+                  <option value="kj_takamatsu_00">高松 明治期 (1895–1903年)</option>
+                  <option value="kj_matsuyama_01">松山 昭和戦前 (1929–1931年)</option>
+                  <option value="kj_matsuyama_00">松山 明治期 (1899–1903年)</option>
+                  <option value="kj_kochi_01">高知 昭和戦前 (1929–1932年)</option>
+                  <option value="kj_kochi_00">高知 明治期 (1902–1903年)</option>
+                </optgroup>
+                <optgroup label="── 九州・沖縄（明治〜戦前） ──">
                   <option value="kj_fukuoka_01">福岡・北九州 大正〜戦前 (1922–1938年)</option>
                   <option value="kj_fukuoka_00">福岡・北九州 明治期 (1900–1903年)</option>
+                  <option value="kj_nagasaki_01">長崎 大正〜戦前 (1922–1927年)</option>
+                  <option value="kj_nagasaki_00">長崎 明治期 (1901年)</option>
                   <option value="kj_kumamoto_01">熊本 大正期 (1922–1926年)</option>
                   <option value="kj_kumamoto_00">熊本 明治期 (1901–1904年)</option>
+                  <option value="kj_oita_01">大分 大正〜戦前 (1925–1927年)</option>
+                  <option value="kj_oita_00">大分 明治期 (1901–1904年)</option>
+                  <option value="kj_miyazaki_01">宮崎 大正〜戦前 (1924–1927年)</option>
+                  <option value="kj_miyazaki_00">宮崎 明治期 (1902–1904年)</option>
                   <option value="kj_kagoshima_01">鹿児島 大正期 (1921–1924年)</option>
                   <option value="kj_kagoshima_00">鹿児島 明治期 (1902年)</option>
+                  <option value="kj_naha_00">那覇・沖縄 大正期 (1919–1921年)</option>
                 </optgroup>
                 <optgroup label="── 1945年以降（戦後直後〜高度成長期） ──">
                   <option value="gsi_usa1945">国土地理院 空中写真 (1945–1950年)</option>
                   <option value="gsi_old1961">国土地理院 空中写真 (1961–1969年)</option>
                 </optgroup>
-                <option value="custom_xyz">任意タイルURL指定 (他地域の今昔マップ等)</option>
+                <optgroup label="── 地方・任意の旧版地形図を重ねる ──">
+                  <option value="local_image">🖼️ 手元の旧版地形図画像 (JPG/PNG) を重ねる</option>
+                  <option value="custom_xyz">🌐 任意タイルURL指定 (XYZ / TMS)</option>
+                </optgroup>
               </select>
             </label>
             <button type="button" class="btn btn-sm" id="btnJumpOverlayArea" style="display:none; min-height:34px; padding:3px 10px;" title="選択中の旧版地形図が収録されている地域・ズーム倍率へ移動します">
@@ -1043,6 +1106,26 @@
               <span id="overlayOpacityLabel" style="min-width:36px;">70%</span>
             </label>
             <span id="overlayZoomHint" style="font-size:12px; color:var(--ink-red); font-weight:700; display:none;"></span>
+
+            <!-- 手元の旧版地形図画像オーバーレイ操作パネル -->
+            <div id="localImageOverlayBox" style="display:none; align-items:center; gap:6px; flex-wrap:wrap; width:100%; padding-top:4px;">
+              <label class="btn btn-sm btn-primary" style="min-height:34px; padding:3px 10px;">
+                🖼️ 地形図画像を選択
+                <input type="file" id="localOverlayImageInput" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-sm" data-img-adjust="fit" style="min-height:32px; padding:2px 8px;" title="現在の画面範囲に画像を合わせます">枠にフィット</button>
+              <button type="button" class="btn btn-sm" data-img-adjust="up" style="min-height:32px; padding:2px 8px;">↑</button>
+              <button type="button" class="btn btn-sm" data-img-adjust="down" style="min-height:32px; padding:2px 8px;">↓</button>
+              <button type="button" class="btn btn-sm" data-img-adjust="left" style="min-height:32px; padding:2px 8px;">←</button>
+              <button type="button" class="btn btn-sm" data-img-adjust="right" style="min-height:32px; padding:2px 8px;">→</button>
+              <button type="button" class="btn btn-sm" data-img-adjust="expand" style="min-height:32px; padding:2px 8px;">拡大</button>
+              <button type="button" class="btn btn-sm" data-img-adjust="shrink" style="min-height:32px; padding:2px 8px;">縮小</button>
+              <a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener" style="font-size:12px; color:var(--ink-blue); font-weight:700; margin-left:auto;">
+                🔗 国土地理院地図を開く
+              </a>
+            </div>
+
+            <!-- 任意タイルURL指定ボックス -->
             <div id="customOverlayBox" style="display:none; align-items:center; gap:6px; flex:1; min-width:260px;">
               <input type="text" id="customOverlayUrlInput" class="form-control mono" style="min-height:34px; padding:3px 8px; font-size:12px;" placeholder="https://ktgis.net/kjmapw/kjtilemap/地域/年代/{z}/{x}/{y}.png" />
               <label style="font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:3px; white-space:nowrap;">
@@ -1715,41 +1798,48 @@
           })
         };
         
-                const TRANSPARENT_TILE_URI =
+        const TRANSPARENT_TILE_URI =
           'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
         const overlayTileConfigs = {
+          gsi_relief: {
+            url: 'https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png',
+            attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 色別標高図</a>',
+            minNativeZoom: 5, maxNativeZoom: 15, maxZoom: 19, tms: false,
+            note: '※全国対応。鉄道の築堤・切り通し・旧線跡の地形判読に利用できます。'
+          },
+          gsi_hillshade: {
+            url: 'https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png',
+            attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 陰影起伏図</a>',
+            minNativeZoom: 5, maxNativeZoom: 16, maxZoom: 19, tms: false,
+            note: '※全国対応。地形の凹凸が立体表示されます。'
+          },
           gsi_riku1936: {
             url: 'https://cyberjapandata.gsi.go.jp/xyz/ort_riku10/{z}/{x}/{y}.png',
             attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 (1936-1942年)</a>',
-            minNativeZoom: 14,
-            maxNativeZoom: 18,
-            maxZoom: 19,
-            tms: false,
-            center: [35.6812, 139.7671],
-            zoom: 15,
+            minNativeZoom: 14, maxNativeZoom: 18, maxZoom: 19, tms: false,
+            center: [35.6812, 139.7671], zoom: 15,
             note: '※東京・大阪など一部都市のみ。ズーム14以上に拡大すると表示されます。'
           },
           naro_rapid: {
             url: 'https://habs.rad.naro.go.jp/spatial/rapid/{z}/{x}/{y}.png',
             attribution: '<a href="https://habs.rad.naro.go.jp/" target="_blank">農研機構 迅速測図 (1880-1886)</a>',
-            minNativeZoom: 10,
-            maxNativeZoom: 16,
-            maxZoom: 19,
-            tms: false,
-            center: [35.6812, 139.7671],
-            zoom: 13,
+            minNativeZoom: 10, maxNativeZoom: 16, maxZoom: 19, tms: false,
+            center: [35.6812, 139.7671], zoom: 13,
             note: '※関東平野のみ収録されています。'
           },
           gsi_meiji_wetland: {
             url: 'https://cyberjapandata.gsi.go.jp/xyz/meiji_teishitchi/{z}/{x}/{y}.png',
             attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 明治期の低湿地</a>',
-            minNativeZoom: 10,
-            maxNativeZoom: 16,
-            maxZoom: 19,
-            tms: false,
-            center: [35.6812, 139.7671],
-            zoom: 13
+            minNativeZoom: 10, maxNativeZoom: 16, maxZoom: 19, tms: false,
+            center: [35.6812, 139.7671], zoom: 13
+          },
+          /* 首都圏 */
+          kj_tokyo_1944: {
+            url: 'https://ktgis.net/kjmapw/kjtilemap/tokyo50/03/{z}/{x}/{y}.png',
+            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (首都圏 1944-1954)</a>',
+            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
+            center: [35.6812, 139.7671], zoom: 13
           },
           kj_tokyo_1927: {
             url: 'https://ktgis.net/kjmapw/kjtilemap/tokyo50/02/{z}/{x}/{y}.png',
@@ -1769,6 +1859,13 @@
             minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
             center: [35.6812, 139.7671], zoom: 13
           },
+          /* 京阪神 */
+          kj_keihanshin_1947: {
+            url: 'https://ktgis.net/kjmapw/kjtilemap/keihanshin/03/{z}/{x}/{y}.png',
+            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (京阪神 1947-1953)</a>',
+            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
+            center: [34.7024, 135.4959], zoom: 13
+          },
           kj_keihanshin_1932: {
             url: 'https://ktgis.net/kjmapw/kjtilemap/keihanshin/02/{z}/{x}/{y}.png',
             attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (京阪神 1932-1935)</a>',
@@ -1786,6 +1883,13 @@
             attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (京阪神 1892-1910)</a>',
             minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
             center: [34.7024, 135.4959], zoom: 13
+          },
+          /* 中京圏 */
+          kj_chukyo_1947: {
+            url: 'https://ktgis.net/kjmapw/kjtilemap/chukyo/03/{z}/{x}/{y}.png',
+            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (中京圏 1947-1955)</a>',
+            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
+            center: [35.1709, 136.8815], zoom: 13
           },
           kj_chukyo_1932: {
             url: 'https://ktgis.net/kjmapw/kjtilemap/chukyo/02/{z}/{x}/{y}.png',
@@ -1805,126 +1909,80 @@
             minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
             center: [35.1709, 136.8815], zoom: 13
           },
-          kj_sapporo_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/sapporo/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (札幌 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [43.0686, 141.3507], zoom: 13
-          },
-          kj_sapporo_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/sapporo/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (札幌 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [43.0686, 141.3507], zoom: 13
-          },
-          kj_sendai_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/sendai/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (仙台 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [38.2601, 140.8824], zoom: 13
-          },
-          kj_sendai_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/sendai/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (仙台 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [38.2601, 140.8824], zoom: 13
-          },
-          kj_niigata_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/niigata/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (新潟 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [37.9120, 139.0617], zoom: 13
-          },
-          kj_niigata_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/niigata/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (新潟 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [37.9120, 139.0617], zoom: 13
-          },
-          kj_kanazawa_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/kanazawa/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (金沢 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [36.5780, 136.6481], zoom: 13
-          },
-          kj_kanazawa_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/kanazawa/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (金沢 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [36.5780, 136.6481], zoom: 13
-          },
-          kj_shizuoka_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/shizuoka/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (静岡 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [34.9717, 138.3888], zoom: 13
-          },
-          kj_shizuoka_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/shizuoka/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (静岡 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [34.9717, 138.3888], zoom: 13
-          },
-          kj_okayama_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/okayama/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (岡山 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [34.6665, 133.9180], zoom: 13
-          },
-          kj_okayama_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/okayama/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (岡山 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [34.6665, 133.9180], zoom: 13
-          },
-          kj_hiroshima_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/hiroshima/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (広島 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [34.3976, 132.4753], zoom: 13
-          },
-          kj_hiroshima_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/hiroshima/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (広島 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [34.3976, 132.4753], zoom: 13
-          },
-          kj_fukuoka_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/fukuoka/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (福岡・北九州 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [33.5897, 130.4207], zoom: 13
-          },
-          kj_fukuoka_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/fukuoka/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (福岡・北九州 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [33.5897, 130.4207], zoom: 13
-          },
-          kj_kumamoto_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/kumamoto/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (熊本 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [32.7903, 130.6886], zoom: 13
-          },
-          kj_kumamoto_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/kumamoto/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (熊本 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [32.7903, 130.6886], zoom: 13
-          },
-          kj_kagoshima_01: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/kagoshima/01/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (鹿児島 戦前)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [31.5838, 130.5414], zoom: 13
-          },
-          kj_kagoshima_00: {
-            url: 'https://ktgis.net/kjmapw/kjtilemap/kagoshima/00/{z}/{x}/{y}.png',
-            attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (鹿児島 明治)</a>',
-            minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
-            center: [31.5838, 130.5414], zoom: 13
-          },
+          /* 北海道・東北 */
+          kj_sapporo_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/sapporo/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (札幌 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [43.0686, 141.3507], zoom: 13 },
+          kj_sapporo_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/sapporo/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (札幌 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [43.0686, 141.3507], zoom: 13 },
+          kj_hakodate_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/hakodate/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (函館 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [41.7737, 140.7264], zoom: 13 },
+          kj_hakodate_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/hakodate/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (函館 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [41.7737, 140.7264], zoom: 13 },
+          kj_asahikawa_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/asahikawa/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (旭川 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [43.7627, 142.3586], zoom: 13 },
+          kj_asahikawa_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/asahikawa/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (旭川 大正)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [43.7627, 142.3586], zoom: 13 },
+          kj_aomori_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/aomori/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (青森 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [40.8288, 140.7347], zoom: 13 },
+          kj_aomori_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/aomori/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (青森 明治〜大正)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [40.8288, 140.7347], zoom: 13 },
+          kj_morioka_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/morioka/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (盛岡 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [39.7014, 141.1363], zoom: 13 },
+          kj_morioka_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/morioka/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (盛岡 明治〜大正)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [39.7014, 141.1363], zoom: 13 },
+          kj_sendai_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/sendai/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (仙台 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [38.2601, 140.8824], zoom: 13 },
+          kj_sendai_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/sendai/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (仙台 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [38.2601, 140.8824], zoom: 13 },
+          kj_akita_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/akita/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (秋田 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [39.7171, 140.1297], zoom: 13 },
+          kj_akita_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/akita/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (秋田 明治〜大正)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [39.7171, 140.1297], zoom: 13 },
+          kj_yamagata_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/yamagata/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (山形 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [38.2486, 140.3276], zoom: 13 },
+          kj_yamagata_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/yamagata/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (山形 明治〜大正)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [38.2486, 140.3276], zoom: 13 },
+          kj_koriyama_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/koriyama/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (郡山 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [37.3982, 140.3883], zoom: 13 },
+          kj_koriyama_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/koriyama/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (郡山 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [37.3982, 140.3883], zoom: 13 },
+          /* 甲信越・北陸・東海 */
+          kj_niigata_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/niigata/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (新潟 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [37.9120, 139.0617], zoom: 13 },
+          kj_niigata_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/niigata/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (新潟 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [37.9120, 139.0617], zoom: 13 },
+          kj_toyama_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/toyama/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (富山 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.7013, 137.2132], zoom: 13 },
+          kj_toyama_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/toyama/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (富山 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.7013, 137.2132], zoom: 13 },
+          kj_kanazawa_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/kanazawa/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (金沢 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.5780, 136.6481], zoom: 13 },
+          kj_kanazawa_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/kanazawa/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (金沢 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.5780, 136.6481], zoom: 13 },
+          kj_fukui_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/fukui/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (福井 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.0612, 136.2233], zoom: 13 },
+          kj_fukui_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/fukui/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (福井 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.0612, 136.2233], zoom: 13 },
+          kj_kofu_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/kofu/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (甲府 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [35.6672, 138.5689], zoom: 13 },
+          kj_kofu_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/kofu/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (甲府 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [35.6672, 138.5689], zoom: 13 },
+          kj_nagano_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/nagano/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (長野 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.6431, 138.1886], zoom: 13 },
+          kj_nagano_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/nagano/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (長野 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.6431, 138.1886], zoom: 13 },
+          kj_matsumoto_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/matsumoto/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (松本 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.2308, 137.9644], zoom: 13 },
+          kj_matsumoto_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/matsumoto/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (松本 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [36.2308, 137.9644], zoom: 13 },
+          kj_shizuoka_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/shizuoka/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (静岡 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.9717, 138.3888], zoom: 13 },
+          kj_shizuoka_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/shizuoka/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (静岡 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.9717, 138.3888], zoom: 13 },
+          kj_hamamatsu_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/hamamatsu/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (浜松 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.7038, 137.7347], zoom: 13 },
+          kj_hamamatsu_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/hamamatsu/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (浜松 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.7038, 137.7347], zoom: 13 },
+          /* 近畿周辺・中国・四国 */
+          kj_wakayama_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/wakayama/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (和歌山 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.2323, 135.1916], zoom: 13 },
+          kj_wakayama_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/wakayama/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (和歌山 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.2323, 135.1916], zoom: 13 },
+          kj_tottori_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/tottori/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (鳥取 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [35.4937, 134.2259], zoom: 13 },
+          kj_tottori_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/tottori/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (鳥取 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [35.4937, 134.2259], zoom: 13 },
+          kj_matsue_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/matsue/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (松江 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [35.4641, 133.0636], zoom: 13 },
+          kj_matsue_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/matsue/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (松江 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [35.4641, 133.0636], zoom: 13 },
+          kj_okayama_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/okayama/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (岡山 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.6665, 133.9180], zoom: 13 },
+          kj_okayama_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/okayama/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (岡山 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.6665, 133.9180], zoom: 13 },
+          kj_hiroshima_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/hiroshima/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (広島 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.3976, 132.4753], zoom: 13 },
+          kj_hiroshima_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/hiroshima/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (広島 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.3976, 132.4753], zoom: 13 },
+          kj_shimonoseki_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/shimonoseki/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (下関・門司 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.9498, 130.9222], zoom: 13 },
+          kj_shimonoseki_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/shimonoseki/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (下関・門司 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.9498, 130.9222], zoom: 13 },
+          kj_tokushima_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/tokushima/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (徳島 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.0746, 134.5514], zoom: 13 },
+          kj_tokushima_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/tokushima/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (徳島 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.0746, 134.5514], zoom: 13 },
+          kj_takamatsu_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/takamatsu/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (高松 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.3507, 134.0465], zoom: 13 },
+          kj_takamatsu_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/takamatsu/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (高松 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [34.3507, 134.0465], zoom: 13 },
+          kj_matsuyama_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/matsuyama/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (松山 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.8404, 132.7517], zoom: 13 },
+          kj_matsuyama_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/matsuyama/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (松山 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.8404, 132.7517], zoom: 13 },
+          kj_kochi_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/kochi/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (高知 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.5668, 133.5436], zoom: 13 },
+          kj_kochi_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/kochi/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (高知 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.5668, 133.5436], zoom: 13 },
+          /* 九州・沖縄 */
+          kj_fukuoka_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/fukuoka/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (福岡・北九州 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.5897, 130.4207], zoom: 13 },
+          kj_fukuoka_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/fukuoka/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (福岡・北九州 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.5897, 130.4207], zoom: 13 },
+          kj_nagasaki_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/nagasaki/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (長崎 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [32.7524, 129.8705], zoom: 13 },
+          kj_nagasaki_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/nagasaki/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (長崎 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [32.7524, 129.8705], zoom: 13 },
+          kj_kumamoto_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/kumamoto/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (熊本 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [32.7903, 130.6886], zoom: 13 },
+          kj_kumamoto_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/kumamoto/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (熊本 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [32.7903, 130.6886], zoom: 13 },
+          kj_oita_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/oita/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (大分 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.2329, 131.6067], zoom: 13 },
+          kj_oita_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/oita/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (大分 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [33.2329, 131.6067], zoom: 13 },
+          kj_miyazaki_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/miyazaki/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (宮崎 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [31.9158, 131.4320], zoom: 13 },
+          kj_miyazaki_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/miyazaki/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (宮崎 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [31.9158, 131.4320], zoom: 13 },
+          kj_kagoshima_01: { url: 'https://ktgis.net/kjmapw/kjtilemap/kagoshima/01/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (鹿児島 戦前)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [31.5838, 130.5414], zoom: 13 },
+          kj_kagoshima_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/kagoshima/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (鹿児島 明治)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [31.5838, 130.5414], zoom: 13 },
+          kj_naha_00: { url: 'https://ktgis.net/kjmapw/kjtilemap/naha/00/{z}/{x}/{y}.png', attribution: '<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (那覇 大正)</a>', minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true, center: [26.2124, 127.6792], zoom: 13 },
+          /* 1945年以降 */
           gsi_usa1945: {
             url: 'https://cyberjapandata.gsi.go.jp/xyz/ort_USA10/{z}/{x}/{y}.png',
             attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 (1945-1950年)</a>',
@@ -1940,6 +1998,9 @@
         };
 
         let activeOverlayTileLayer = null;
+        let activeOverlayImageLayer = null;
+        let localOverlayImageDataUrl = null;
+        let localOverlayBounds = null;
 
         function checkOverlayZoomNotice() {
           const mode = document.getElementById('overlayMapSelect').value;
@@ -1961,23 +2022,52 @@
           }
         }
 
+        function renderLocalImageOverlay() {
+          if (activeOverlayImageLayer) {
+            map.removeLayer(activeOverlayImageLayer);
+            activeOverlayImageLayer = null;
+          }
+          if (!localOverlayImageDataUrl || !localOverlayBounds) return;
+          const opacity = Number(document.getElementById('overlayOpacityRange').value) / 100;
+          activeOverlayImageLayer = L.imageOverlay(localOverlayImageDataUrl, localOverlayBounds, {
+            opacity: opacity,
+            zIndex: 10,
+            interactive: false
+          }).addTo(map);
+        }
+
         function updateHistoricalOverlay() {
           const mode = document.getElementById('overlayMapSelect').value;
           const opacity = Number(document.getElementById('overlayOpacityRange').value) / 100;
           const customBox = document.getElementById('customOverlayBox');
+          const localImgBox = document.getElementById('localImageOverlayBox');
           const jumpBtn = document.getElementById('btnJumpOverlayArea');
 
           if (activeOverlayTileLayer) {
             map.removeLayer(activeOverlayTileLayer);
             activeOverlayTileLayer = null;
           }
+          if (activeOverlayImageLayer) {
+            map.removeLayer(activeOverlayImageLayer);
+            activeOverlayImageLayer = null;
+          }
 
           customBox.style.display = mode === 'custom_xyz' ? 'inline-flex' : 'none';
+          localImgBox.style.display = mode === 'local_image' ? 'inline-flex' : 'none';
+
           const cfg = overlayTileConfigs[mode];
           jumpBtn.style.display = cfg && cfg.center ? 'inline-flex' : 'none';
 
           if (mode === 'none') {
             document.getElementById('overlayZoomHint').style.display = 'none';
+            return;
+          }
+
+          if (mode === 'local_image') {
+            document.getElementById('overlayZoomHint').style.display = 'none';
+            if (localOverlayImageDataUrl) {
+              renderLocalImageOverlay();
+            }
             return;
           }
 
@@ -3380,7 +3470,7 @@
           }
         });
         
-               document.getElementById('overlayMapSelect').addEventListener('change', updateHistoricalOverlay);
+        document.getElementById('overlayMapSelect').addEventListener('change', updateHistoricalOverlay);
 
         document.getElementById('btnJumpOverlayArea').addEventListener('click', () => {
           const mode = document.getElementById('overlayMapSelect').value;
@@ -3399,6 +3489,61 @@
           if (activeOverlayTileLayer) {
             activeOverlayTileLayer.setOpacity(val / 100);
           }
+          if (activeOverlayImageLayer) {
+            activeOverlayImageLayer.setOpacity(val / 100);
+          }
+        });
+
+        document.getElementById('localOverlayImageInput').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            localOverlayImageDataUrl = ev.target.result;
+            const b = map.getBounds().pad(-0.1);
+            localOverlayBounds = [
+              [b.getSouth(), b.getWest()],
+              [b.getNorth(), b.getEast()]
+            ];
+            renderLocalImageOverlay();
+            showToast(`地形図画像「${file.name}」を重ねました。↑↓←→・拡大縮小で位置を合わせてください`, 'success');
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+
+        document.querySelectorAll('[data-img-adjust]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!localOverlayBounds) {
+              showToast('先に「地形図画像を選択」から画像を読み込んでください', 'warning');
+              return;
+            }
+            const action = btn.getAttribute('data-img-adjust');
+            if (action === 'fit') {
+              const b = map.getBounds().pad(-0.1);
+              localOverlayBounds = [
+                [b.getSouth(), b.getWest()],
+                [b.getNorth(), b.getEast()]
+              ];
+              renderLocalImageOverlay();
+              return;
+            }
+            let [[s, w], [n, e]] = localOverlayBounds;
+            const latSpan = n - s;
+            const lngSpan = e - w;
+            const dLat = latSpan * 0.025;
+            const dLng = lngSpan * 0.025;
+
+            if (action === 'up') { s += dLat; n += dLat; }
+            else if (action === 'down') { s -= dLat; n -= dLat; }
+            else if (action === 'left') { w -= dLng; e -= dLng; }
+            else if (action === 'right') { w += dLng; e += dLng; }
+            else if (action === 'expand') { s -= dLat; n += dLat; w -= dLng; e += dLng; }
+            else if (action === 'shrink') { s += dLat; n -= dLat; w += dLng; e -= dLng; }
+
+            localOverlayBounds = [[s, w], [n, e]];
+            renderLocalImageOverlay();
+          });
         });
 
         document.getElementById('btnApplyCustomOverlay').addEventListener('click', () => {
