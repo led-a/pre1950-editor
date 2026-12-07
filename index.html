@@ -980,37 +980,47 @@
             </select>
           </div>
           <!-- 旧版地形図・時代別地図の重ね合わせバー -->
-          <div style="width:100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:6px; border-top:1px dashed var(--border-paper); font-size:13px;">
-            <label style="font-weight:800; color:var(--ink-blue); display:inline-flex; align-items:center; gap:6px;">
-              🗾 旧版地形図:
-              <input type="text" id="overlaySearchInput" class="form-control" style="min-height:34px; padding:3px 8px; font-size:12px; width:135px;" placeholder="🔍 都市名・年代検索" title="都市名や年代でリストを絞り込みます（例：小樽、筑豊、1920）" />
-              <select id="overlayMapSelect" class="form-control" style="min-height:36px; padding:3px 8px; font-size:13px; width:auto; max-width:340px;">
+          <div style="width:100%; display:flex; flex-direction:column; gap:6px; padding-top:6px; border-top:1px dashed var(--border-paper); font-size:13px;">
+            <!-- 1段目：旧版地形図の検索・選択・移動 -->
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-weight:800; color:var(--ink-blue);">🗾 旧版地形図:</span>
+              <input type="text" id="overlaySearchInput" class="form-control" style="min-height:34px; padding:3px 8px; font-size:12px; width:130px;" placeholder="🔍 都市名・年代" title="都市名や年代でリストを絞り込みます（例：小樽、筑豊、1920）" />
+              <select id="overlayMapSelect" class="form-control" style="min-height:34px; padding:3px 8px; font-size:13px; width:auto; max-width:320px;">
                 <option value="none">重ね合わせなし</option>
               </select>
-            </label>
-            <button type="button" class="btn btn-sm" id="btnAutoNearestOverlay" style="min-height:34px; padding:3px 10px;" title="現在表示している地図の中心に一番近い戦前旧版地形図を自動で開きます">
-              🎯 現在地の戦前図を自動選択
-            </button>
-            <button type="button" class="btn btn-sm btn-primary" id="btnJumpOverlayArea" style="display:none; min-height:34px; padding:3px 10px;" title="選択中の旧版地形図が収録されている地域・ズーム倍率へ移動します">
-              📍 収録エリアへ移動
-            </button>
-            <label style="display:inline-flex; align-items:center; gap:5px; font-weight:700;">
-              透過度:
-              <input type="range" id="overlayOpacityRange" min="0" max="100" value="70" style="width:80px; cursor:pointer;" />
-              <span id="overlayOpacityLabel" style="min-width:34px;">70%</span>
-            </label>
-            <label style="display:inline-flex; align-items:center; gap:5px; font-weight:700; color:var(--ink-muted);" title="旧版地形図の上にさらに地形図や低湿地を薄く重ねます">
-              ⛰️ 地形重ね:
-              <select id="subOverlayMapSelect" class="form-control" style="min-height:34px; padding:2px 6px; font-size:12px; width:auto;">
-                <option value="none">なし</option>
-                <option value="gsi_slope">傾斜量図 (築堤/切通)</option>
-                <option value="gsi_relief">色別標高図</option>
-                <option value="gsi_hillshade">陰影起伏図</option>
-                <option value="gsi_meiji_wetland">明治期の低湿地</option>
-                <option value="gsi_lcmfc2">治水地形分類図 (旧河道)</option>
-              </select>
-            </label>
-            <span id="overlayZoomHint" style="font-size:12px; color:var(--ink-red); font-weight:700; display:none;"></span>
+              <button type="button" class="btn btn-sm" id="btnAutoNearestOverlay" style="min-height:34px; padding:3px 10px;" title="現在表示している地図の中心に一番近い戦前旧版地形図を自動で開きます">
+                🎯 現在地の戦前図
+              </button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnJumpOverlayArea" style="display:none; min-height:34px; padding:3px 10px;" title="選択中の都市・収録エリアへ移動します">
+                📍 エリアへ移動
+              </button>
+            </div>
+
+            <!-- 2段目：透過度・地形重ね・ステータス表示 -->
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <label style="display:inline-flex; align-items:center; gap:5px; font-weight:700;">
+                旧版透過:
+                <input type="range" id="overlayOpacityRange" min="0" max="100" value="70" style="width:75px; cursor:pointer;" />
+                <span id="overlayOpacityLabel" style="min-width:34px;">70%</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:5px; font-weight:700; color:var(--ink-muted);" title="旧版地形図の上にさらに傾斜量図や低湿地を重ねます">
+                ⛰️ 地形重ね:
+                <select id="subOverlayMapSelect" class="form-control" style="min-height:32px; padding:2px 6px; font-size:12px; width:auto;">
+                  <option value="none">なし</option>
+                  <option value="gsi_slope">傾斜量図 (築堤/切通)</option>
+                  <option value="gsi_relief">色別標高図</option>
+                  <option value="gsi_hillshade">陰影起伏図</option>
+                  <option value="gsi_meiji_wetland">明治期の低湿地</option>
+                  <option value="gsi_lcmfc2">治水地形分類図 (旧河道)</option>
+                </select>
+                <select id="subOverlayOpacitySelect" class="form-control" style="min-height:32px; padding:2px 4px; font-size:12px; width:auto;" title="地形重ねの濃さ">
+                  <option value="0.25">薄め(25%)</option>
+                  <option value="0.40" selected>標準(40%)</option>
+                  <option value="0.65">濃め(65%)</option>
+                </select>
+              </label>
+              <span id="overlayZoomHint" style="font-size:12px; color:var(--ink-red); font-weight:700; display:none;"></span>
+            </div>
 
             <!-- 手元の旧版地形図画像オーバーレイ操作パネル -->
             <div id="localImageOverlayBox" style="display:none; align-items:center; gap:6px; flex-wrap:wrap; width:100%; padding-top:4px;">
@@ -1717,110 +1727,100 @@
         const TRANSPARENT_TILE_URI =
           'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
+        /* tileId: ktgis.net 上で実在する広域データセット名（複数都市を広域図がカバー） */
         const kjCityList = [
           /* 北海道 */
-          { group: '北海道（明治〜戦前）', id: 'sapporo', name: '札幌', lat: 43.0686, lng: 141.3507, y0: '1896年', y1: '1935年' },
-          { group: '北海道（明治〜戦前）', id: 'otaru', name: '小樽', lat: 43.1977, lng: 140.9937, y0: '1896年', y1: '1935年' },
-          { group: '北海道（明治〜戦前）', id: 'hakodate', name: '函館', lat: 41.7737, lng: 140.7264, y0: '1896年', y1: '1916–1928年' },
-          { group: '北海道（明治〜戦前）', id: 'asahikawa', name: '旭川', lat: 43.7627, lng: 142.3586, y0: '1917–1921年', y1: '1935–1938年' },
-          { group: '北海道（明治〜戦前）', id: 'muroran', name: '室蘭', lat: 42.3469, lng: 141.0031, y0: '1896年', y1: '1934年' },
-          { group: '北海道（明治〜戦前）', id: 'obihiro', name: '帯広', lat: 42.9180, lng: 143.2020, y0: '1920–1922年', y1: '1935年' },
-          { group: '北海道（明治〜戦前）', id: 'kushiro', name: '釧路', lat: 42.9906, lng: 144.3820, y0: '1922年', y1: '1936年' },
+          { group: '北海道（明治〜戦前）', id: 'sapporo', tileId: 'sapporo', name: '札幌', lat: 43.0686, lng: 141.3507, y0: '1896年', y1: '1935年', code1: '02' },
+          { group: '北海道（明治〜戦前）', id: 'otaru', tileId: 'sapporo', name: '小樽', lat: 43.1977, lng: 140.9937, y0: '1896年', y1: '1935年', code1: '02' },
+          { group: '北海道（明治〜戦前）', id: 'hakodate', tileId: 'hakodate', name: '函館', lat: 41.7737, lng: 140.7264, y0: '1896年', y1: '1916–1928年' },
+          { group: '北海道（明治〜戦前）', id: 'asahikawa', tileId: 'asahikawa', name: '旭川', lat: 43.7627, lng: 142.3586, y0: '1917–1921年', y1: '1935–1938年' },
+          { group: '北海道（明治〜戦前）', id: 'muroran', tileId: 'muroran', name: '室蘭', lat: 42.3469, lng: 141.0031, y0: '1896年', y1: '1934年' },
+          { group: '北海道（明治〜戦前）', id: 'obihiro', tileId: 'obihiro', name: '帯広', lat: 42.9180, lng: 143.2020, y0: '1920–1922年', y1: '1935年' },
+          { group: '北海道（明治〜戦前）', id: 'kushiro', tileId: 'kushiro', name: '釧路', lat: 42.9906, lng: 144.3820, y0: '1922年', y1: '1936年' },
           /* 東北 */
-          { group: '東北（明治〜戦前）', id: 'aomori', name: '青森', lat: 40.8288, lng: 140.7347, y0: '1912–1914年', y1: '1934–1938年' },
-          { group: '東北（明治〜戦前）', id: 'hirosaki', name: '弘前', lat: 40.5993, lng: 140.4850, y0: '1912–1914年', y1: '1934–1938年' },
-          { group: '東北（明治〜戦前）', id: 'hachinohe', name: '八戸', lat: 40.5094, lng: 141.4312, y0: '1912–1914年', y1: '1934–1937年' },
-          { group: '東北（明治〜戦前）', id: 'morioka', name: '盛岡', lat: 39.7014, lng: 141.1363, y0: '1911–1913年', y1: '1932–1938年' },
-          { group: '東北（明治〜戦前）', id: 'sendai', name: '仙台', lat: 38.2601, lng: 140.8824, y0: '1906–1909年', y1: '1928–1931年' },
-          { group: '東北（明治〜戦前）', id: 'ishinomaki', name: '石巻', lat: 38.4351, lng: 141.3037, y0: '1907–1908年', y1: '1928–1931年' },
-          { group: '東北（明治〜戦前）', id: 'akita', name: '秋田', lat: 39.7171, lng: 140.1297, y0: '1912年', y1: '1933年' },
-          { group: '東北（明治〜戦前）', id: 'yamagata', name: '山形', lat: 38.2486, lng: 140.3276, y0: '1911–1914年', y1: '1933–1934年' },
-          { group: '東北（明治〜戦前）', id: 'yonezawa', name: '米沢', lat: 37.9094, lng: 140.1281, y0: '1911–1914年', y1: '1933–1934年' },
-          { group: '東北（明治〜戦前）', id: 'fukushima', name: '福島', lat: 37.7541, lng: 140.4593, y0: '1908–1911年', y1: '1931–1936年' },
-          { group: '東北（明治〜戦前）', id: 'koriyama', name: '郡山', lat: 37.3982, lng: 140.3883, y0: '1908–1911年', y1: '1931–1936年' },
-          { group: '東北（明治〜戦前）', id: 'aizuwakamatsu', name: '会津若松', lat: 37.5082, lng: 139.9304, y0: '1908–1911年', y1: '1931–1936年' },
-          { group: '東北（明治〜戦前）', id: 'iwaki', name: 'いわき', lat: 37.0581, lng: 140.8920, y0: '1908年', y1: '1931–1935年' },
+          { group: '東北（明治〜戦前）', id: 'aomori', tileId: 'aomori', name: '青森', lat: 40.8288, lng: 140.7347, y0: '1912–1914年', y1: '1934–1938年' },
+          { group: '東北（明治〜戦前）', id: 'hirosaki', tileId: 'hirosaki', name: '弘前', lat: 40.5993, lng: 140.4850, y0: '1912–1914年', y1: '1934–1938年' },
+          { group: '東北（明治〜戦前）', id: 'hachinohe', tileId: 'hachinohe', name: '八戸', lat: 40.5094, lng: 141.4312, y0: '1912–1914年', y1: '1934–1937年' },
+          { group: '東北（明治〜戦前）', id: 'morioka', tileId: 'morioka', name: '盛岡', lat: 39.7014, lng: 141.1363, y0: '1911–1913年', y1: '1932–1938年' },
+          { group: '東北（明治〜戦前）', id: 'sendai', tileId: 'sendai', name: '仙台', lat: 38.2601, lng: 140.8824, y0: '1906–1909年', y1: '1928–1931年' },
+          { group: '東北（明治〜戦前）', id: 'ishinomaki', tileId: 'sendai', name: '石巻', lat: 38.4351, lng: 141.3037, y0: '1907–1908年', y1: '1928–1931年' },
+          { group: '東北（明治〜戦前）', id: 'akita', tileId: 'akita', name: '秋田', lat: 39.7171, lng: 140.1297, y0: '1912年', y1: '1933年' },
+          { group: '東北（明治〜戦前）', id: 'yamagata', tileId: 'yamagata', name: '山形', lat: 38.2486, lng: 140.3276, y0: '1911–1914年', y1: '1933–1934年' },
+          { group: '東北（明治〜戦前）', id: 'fukushima', tileId: 'fukushima', name: '福島', lat: 37.7541, lng: 140.4593, y0: '1908–1911年', y1: '1931–1936年' },
+          { group: '東北（明治〜戦前）', id: 'koriyama', tileId: 'koriyama', name: '郡山', lat: 37.3982, lng: 140.3883, y0: '1908–1911年', y1: '1931–1936年' },
+          { group: '東北（明治〜戦前）', id: 'aizuwakamatsu', tileId: 'aizuwakamatsu', name: '会津若松', lat: 37.5082, lng: 139.9304, y0: '1908–1911年', y1: '1931–1936年' },
+          { group: '東北（明治〜戦前）', id: 'iwaki', tileId: 'iwaki', name: 'いわき・平', lat: 37.0581, lng: 140.8920, y0: '1908年', y1: '1931–1935年' },
           /* 北関東・首都圏外縁 */
-          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'mito', name: '水戸', lat: 36.3709, lng: 140.4763, y0: '1905–1907年', y1: '1929–1934年' },
-          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'hitachi', name: '日立', lat: 36.5912, lng: 140.6619, y0: '1905–1907年', y1: '1929–1934年' },
-          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'utsunomiya', name: '宇都宮', lat: 36.5591, lng: 139.8984, y0: '1907–1909年', y1: '1929–1933年' },
-          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'maebashi', name: '前橋・高崎', lat: 36.3831, lng: 139.0731, y0: '1886–1908年', y1: '1930–1934年' },
-          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'kiryu', name: '桐生・足利', lat: 36.4114, lng: 139.3331, y0: '1886–1908年', y1: '1930–1934年' },
-          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'choshi', name: '銚子', lat: 35.7294, lng: 140.8277, y0: '1903–1905年', y1: '1929–1932年' },
-          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'odawara', name: '小田原', lat: 35.2561, lng: 139.1556, y0: '1887–1896年', y1: '1927–1938年' },
+          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'mito', tileId: 'mito', name: '水戸', lat: 36.3709, lng: 140.4763, y0: '1905–1907年', y1: '1929–1934年' },
+          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'hitachi', tileId: 'mito', name: '日立', lat: 36.5912, lng: 140.6619, y0: '1905–1907年', y1: '1929–1934年' },
+          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'utsunomiya', tileId: 'utsunomiya', name: '宇都宮', lat: 36.5591, lng: 139.8984, y0: '1907–1909年', y1: '1929–1933年' },
+          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'maebashi', tileId: 'maebashi', name: '前橋・高崎', lat: 36.3831, lng: 139.0731, y0: '1886–1908年', y1: '1930–1934年' },
+          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'kiryu', tileId: 'maebashi', name: '桐生・足利', lat: 36.4114, lng: 139.3331, y0: '1886–1908年', y1: '1930–1934年' },
+          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'choshi', tileId: 'tokyo50', name: '銚子', lat: 35.7294, lng: 140.8277, y0: '1903–1905年', y1: '1929–1932年', code1: '02' },
+          { group: '北関東・首都圏外縁（明治〜戦前）', id: 'odawara', tileId: 'tokyo50', name: '小田原', lat: 35.2561, lng: 139.1556, y0: '1887–1896年', y1: '1927–1938年', code1: '02' },
           /* 甲信越・北陸 */
-          { group: '甲信越・北陸（明治〜戦前）', id: 'niigata', name: '新潟', lat: 37.9120, lng: 139.0617, y0: '1911年', y1: '1928–1931年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'nagaoka', name: '長岡', lat: 37.4478, lng: 138.8539, y0: '1911年', y1: '1928–1931年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'joetsu', name: '上越・高田', lat: 37.1147, lng: 138.2431, y0: '1911年', y1: '1928–1931年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'toyama', name: '富山', lat: 36.7013, lng: 137.2132, y0: '1909–1910年', y1: '1930年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'takaoka', name: '高岡', lat: 36.7417, lng: 137.0150, y0: '1909–1910年', y1: '1930年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'kanazawa', name: '金沢', lat: 36.5780, lng: 136.6481, y0: '1909年', y1: '1930年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'fukui', name: '福井', lat: 36.0612, lng: 136.2233, y0: '1909–1910年', y1: '1930–1932年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'tsuruga', name: '敦賀', lat: 35.6453, lng: 136.0764, y0: '1909–1910年', y1: '1930–1932年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'kofu', name: '甲府', lat: 35.6672, lng: 138.5689, y0: '1905–1907年', y1: '1925–1932年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'nagano', name: '長野', lat: 36.6431, lng: 138.1886, y0: '1910–1912年', y1: '1930–1932年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'matsumoto', name: '松本', lat: 36.2308, lng: 137.9644, y0: '1910–1912年', y1: '1930–1933年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'ueda', name: '上田', lat: 36.3964, lng: 138.2497, y0: '1910–1912年', y1: '1930–1932年' },
-          { group: '甲信越・北陸（明治〜戦前）', id: 'suwa', name: '諏訪・岡谷', lat: 36.0469, lng: 138.1164, y0: '1905–1912年', y1: '1925–1933年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'niigata', tileId: 'niigata', name: '新潟', lat: 37.9120, lng: 139.0617, y0: '1911年', y1: '1928–1931年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'nagaoka', tileId: 'nagaoka', name: '長岡', lat: 37.4478, lng: 138.8539, y0: '1911年', y1: '1928–1931年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'toyama', tileId: 'toyama', name: '富山', lat: 36.7013, lng: 137.2132, y0: '1909–1910年', y1: '1930年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'takaoka', tileId: 'toyama', name: '高岡', lat: 36.7417, lng: 137.0150, y0: '1909–1910年', y1: '1930年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'kanazawa', tileId: 'kanazawa', name: '金沢', lat: 36.5780, lng: 136.6481, y0: '1909年', y1: '1930年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'fukui', tileId: 'fukui', name: '福井', lat: 36.0612, lng: 136.2233, y0: '1909–1910年', y1: '1930–1932年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'kofu', tileId: 'kofu', name: '甲府', lat: 35.6672, lng: 138.5689, y0: '1905–1907年', y1: '1925–1932年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'nagano', tileId: 'nagano', name: '長野', lat: 36.6431, lng: 138.1886, y0: '1910–1912年', y1: '1930–1932年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'matsumoto', tileId: 'matsumoto', name: '松本', lat: 36.2308, lng: 137.9644, y0: '1910–1912年', y1: '1930–1933年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'ueda', tileId: 'nagano', name: '上田', lat: 36.3964, lng: 138.2497, y0: '1910–1912年', y1: '1930–1932年' },
+          { group: '甲信越・北陸（明治〜戦前）', id: 'suwa', tileId: 'matsumoto', name: '諏訪・岡谷', lat: 36.0469, lng: 138.1164, y0: '1910–1912年', y1: '1930–1933年' },
           /* 東海 */
-          { group: '東海（明治〜戦前）', id: 'gifu', name: '岐阜・大垣', lat: 35.4095, lng: 136.7566, y0: '1890–1891年', y1: '1932年' },
-          { group: '東海（明治〜戦前）', id: 'tajimi', name: '多治見', lat: 35.3347, lng: 137.1206, y0: '1890–1891年', y1: '1932年' },
-          { group: '東海（明治〜戦前）', id: 'numazu', name: '沼津・三島', lat: 35.1032, lng: 138.8601, y0: '1887–1896年', y1: '1927–1938年' },
-          { group: '東海（明治〜戦前）', id: 'shizuoka', name: '静岡・清水', lat: 34.9717, lng: 138.3888, y0: '1888–1896年', y1: '1915–1938年' },
-          { group: '東海（明治〜戦前）', id: 'hamamatsu', name: '浜松', lat: 34.7038, lng: 137.7347, y0: '1889–1890年', y1: '1916–1931年' },
-          { group: '東海（明治〜戦前）', id: 'toyohashi', name: '豊橋', lat: 34.7628, lng: 137.3819, y0: '1889–1890年', y1: '1920–1932年' },
-          { group: '東海（明治〜戦前）', id: 'tsu', name: '津・松阪', lat: 34.7341, lng: 136.5103, y0: '1890–1891年', y1: '1932年' },
-          { group: '東海（明治〜戦前）', id: 'yokkaichi', name: '四日市', lat: 34.9631, lng: 136.6297, y0: '1890–1891年', y1: '1932年' },
-          { group: '東海（明治〜戦前）', id: 'ise', name: '伊勢', lat: 34.4914, lng: 136.7097, y0: '1890–1891年', y1: '1932年' },
+          { group: '東海（明治〜戦前）', id: 'gifu', tileId: 'chukyo', name: '岐阜・大垣', lat: 35.4095, lng: 136.7566, y0: '1890–1891年', y1: '1932年', code1: '02' },
+          { group: '東海（明治〜戦前）', id: 'tajimi', tileId: 'chukyo', name: '多治見', lat: 35.3347, lng: 137.1206, y0: '1890–1891年', y1: '1932年', code1: '02' },
+          { group: '東海（明治〜戦前）', id: 'numazu', tileId: 'tokyo50', name: '沼津・三島', lat: 35.1032, lng: 138.8601, y0: '1896年', y1: '1927–1938年', code1: '02' },
+          { group: '東海（明治〜戦前）', id: 'shizuoka', tileId: 'shizuoka', name: '静岡・清水', lat: 34.9717, lng: 138.3888, y0: '1888–1896年', y1: '1915–1938年' },
+          { group: '東海（明治〜戦前）', id: 'hamamatsu', tileId: 'hamamatsu', name: '浜松', lat: 34.7038, lng: 137.7347, y0: '1889–1890年', y1: '1916–1931年' },
+          { group: '東海（明治〜戦前）', id: 'toyohashi', tileId: 'chukyo', name: '豊橋', lat: 34.7628, lng: 137.3819, y0: '1890–1891年', y1: '1932年', code1: '02' },
+          { group: '東海（明治〜戦前）', id: 'tsu', tileId: 'chukyo', name: '津・松阪', lat: 34.7341, lng: 136.5103, y0: '1890–1891年', y1: '1932年', code1: '02' },
+          { group: '東海（明治〜戦前）', id: 'yokkaichi', tileId: 'chukyo', name: '四日市', lat: 34.9631, lng: 136.6297, y0: '1890–1891年', y1: '1932年', code1: '02' },
           /* 近畿周辺 */
-          { group: '近畿周辺（明治〜戦前）', id: 'otsu', name: '大津', lat: 35.0039, lng: 135.8647, y0: '1892–1910年', y1: '1932–1935年' },
-          { group: '近畿周辺（明治〜戦前）', id: 'hikone', name: '彦根', lat: 35.2722, lng: 136.2625, y0: '1892–1910年', y1: '1932–1935年' },
-          { group: '近畿周辺（明治〜戦前）', id: 'maizuru', name: '舞鶴', lat: 35.4422, lng: 135.3333, y0: '1894–1910年', y1: '1922–1932年' },
-          { group: '近畿周辺（明治〜戦前）', id: 'fukuchiyama', name: '福知山', lat: 35.2961, lng: 135.1186, y0: '1894–1910年', y1: '1922–1932年' },
-          { group: '近畿周辺（明治〜戦前）', id: 'himeji', name: '姫路', lat: 34.8268, lng: 134.6908, y0: '1894–1896年', y1: '1923–1932年' },
-          { group: '近畿周辺（明治〜戦前）', id: 'akashi', name: '明石', lat: 34.6492, lng: 134.9928, y0: '1892–1910年', y1: '1932–1935年' },
-          { group: '近畿周辺（明治〜戦前）', id: 'nara', name: '奈良', lat: 34.6808, lng: 135.8189, y0: '1892–1910年', y1: '1932–1935年' },
-          { group: '近畿周辺（明治〜戦前）', id: 'wakayama', name: '和歌山', lat: 34.2323, lng: 135.1916, y0: '1894–1910年', y1: '1922–1932年' },
+          { group: '近畿周辺（明治〜戦前）', id: 'otsu', tileId: 'keihanshin', name: '大津', lat: 35.0039, lng: 135.8647, y0: '1892–1910年', y1: '1932–1935年', code1: '02' },
+          { group: '近畿周辺（明治〜戦前）', id: 'hikone', tileId: 'keihanshin', name: '彦根', lat: 35.2722, lng: 136.2625, y0: '1892–1910年', y1: '1932–1935年', code1: '02' },
+          { group: '近畿周辺（明治〜戦前）', id: 'himeji', tileId: 'keihanshin', name: '姫路', lat: 34.8268, lng: 134.6908, y0: '1892–1910年', y1: '1932–1935年', code1: '02' },
+          { group: '近畿周辺（明治〜戦前）', id: 'akashi', tileId: 'keihanshin', name: '明石', lat: 34.6492, lng: 134.9928, y0: '1892–1910年', y1: '1932–1935年', code1: '02' },
+          { group: '近畿周辺（明治〜戦前）', id: 'nara', tileId: 'keihanshin', name: '奈良', lat: 34.6808, lng: 135.8189, y0: '1892–1910年', y1: '1932–1935年', code1: '02' },
+          { group: '近畿周辺（明治〜戦前）', id: 'wakayama', tileId: 'wakayama', name: '和歌山', lat: 34.2323, lng: 135.1916, y0: '1894–1910年', y1: '1922–1932年' },
           /* 中国 */
-          { group: '中国（明治〜戦前）', id: 'tottori', name: '鳥取', lat: 35.4937, lng: 134.2259, y0: '1899–1900年', y1: '1931年' },
-          { group: '中国（明治〜戦前）', id: 'yonago', name: '米子', lat: 35.4233, lng: 133.3361, y0: '1898–1899年', y1: '1932年' },
-          { group: '中国（明治〜戦前）', id: 'matsue', name: '松江', lat: 35.4641, lng: 133.0636, y0: '1898–1899年', y1: '1932年' },
-          { group: '中国（明治〜戦前）', id: 'okayama', name: '岡山', lat: 34.6665, lng: 133.9180, y0: '1895–1900年', y1: '1926–1931年' },
-          { group: '中国（明治〜戦前）', id: 'kurashiki', name: '倉敷', lat: 34.6019, lng: 133.7656, y0: '1895–1900年', y1: '1926–1931年' },
-          { group: '中国（明治〜戦前）', id: 'tsuyama', name: '津山', lat: 35.0558, lng: 134.0044, y0: '1895–1900年', y1: '1926–1931年' },
-          { group: '中国（明治〜戦前）', id: 'fukuyama', name: '福山・尾道', lat: 34.4892, lng: 133.3614, y0: '1897–1899年', y1: '1926–1931年' },
-          { group: '中国（明治〜戦前）', id: 'hiroshima', name: '広島', lat: 34.3976, lng: 132.4753, y0: '1898–1901年', y1: '1925–1939年' },
-          { group: '中国（明治〜戦前）', id: 'kure', name: '呉', lat: 34.2442, lng: 132.5567, y0: '1898–1901年', y1: '1925–1939年' },
-          { group: '中国（明治〜戦前）', id: 'yamaguchi', name: '山口', lat: 34.1729, lng: 131.4810, y0: '1899–1900年', y1: '1929–1933年' },
-          { group: '中国（明治〜戦前）', id: 'ube', name: '宇部', lat: 33.9576, lng: 131.2427, y0: '1900年', y1: '1929–1933年' },
-          { group: '中国（明治〜戦前）', id: 'shimonoseki', name: '下関・門司', lat: 33.9498, lng: 130.9222, y0: '1900年', y1: '1922–1938年' },
+          { group: '中国（明治〜戦前）', id: 'tottori', tileId: 'tottori', name: '鳥取', lat: 35.4937, lng: 134.2259, y0: '1899–1900年', y1: '1931年' },
+          { group: '中国（明治〜戦前）', id: 'yonago', tileId: 'matsue', name: '米子', lat: 35.4233, lng: 133.3361, y0: '1898–1899年', y1: '1932年' },
+          { group: '中国（明治〜戦前）', id: 'matsue', tileId: 'matsue', name: '松江', lat: 35.4641, lng: 133.0636, y0: '1898–1899年', y1: '1932年' },
+          { group: '中国（明治〜戦前）', id: 'okayama', tileId: 'okayama', name: '岡山', lat: 34.6665, lng: 133.9180, y0: '1895–1900年', y1: '1926–1931年' },
+          { group: '中国（明治〜戦前）', id: 'kurashiki', tileId: 'okayama', name: '倉敷', lat: 34.6019, lng: 133.7656, y0: '1895–1900年', y1: '1926–1931年' },
+          { group: '中国（明治〜戦前）', id: 'fukuyama', tileId: 'okayama', name: '福山・尾道', lat: 34.4892, lng: 133.3614, y0: '1895–1900年', y1: '1926–1931年' },
+          { group: '中国（明治〜戦前）', id: 'hiroshima', tileId: 'hiroshima', name: '広島', lat: 34.3976, lng: 132.4753, y0: '1898–1901年', y1: '1925–1939年' },
+          { group: '中国（明治〜戦前）', id: 'kure', tileId: 'hiroshima', name: '呉', lat: 34.2442, lng: 132.5567, y0: '1898–1901年', y1: '1925–1939年' },
+          { group: '中国（明治〜戦前）', id: 'ube', tileId: 'shimonoseki', name: '宇部', lat: 33.9576, lng: 131.2427, y0: '1900年', y1: '1922–1938年' },
+          { group: '中国（明治〜戦前）', id: 'shimonoseki', tileId: 'shimonoseki', name: '下関・門司', lat: 33.9498, lng: 130.9222, y0: '1900年', y1: '1922–1938年' },
           /* 四国 */
-          { group: '四国（明治〜戦前）', id: 'tokushima', name: '徳島', lat: 34.0746, lng: 134.5514, y0: '1896–1897年', y1: '1927–1932年' },
-          { group: '四国（明治〜戦前）', id: 'takamatsu', name: '高松', lat: 34.3507, lng: 134.0465, y0: '1895–1903年', y1: '1927–1931年' },
-          { group: '四国（明治〜戦前）', id: 'marugame', name: '丸亀・坂出', lat: 34.2922, lng: 133.7928, y0: '1895–1903年', y1: '1927–1931年' },
-          { group: '四国（明治〜戦前）', id: 'matsuyama', name: '松山', lat: 33.8404, lng: 132.7517, y0: '1899–1903年', y1: '1929–1931年' },
-          { group: '四国（明治〜戦前）', id: 'imabari', name: '今治', lat: 34.0653, lng: 132.9933, y0: '1899–1903年', y1: '1929–1931年' },
-          { group: '四国（明治〜戦前）', id: 'uwajima', name: '宇和島', lat: 33.2261, lng: 132.5625, y0: '1899–1903年', y1: '1929–1931年' },
-          { group: '四国（明治〜戦前）', id: 'kochi', name: '高知', lat: 33.5668, lng: 133.5436, y0: '1902–1903年', y1: '1929–1932年' },
+          { group: '四国（明治〜戦前）', id: 'tokushima', tileId: 'tokushima', name: '徳島', lat: 34.0746, lng: 134.5514, y0: '1896–1897年', y1: '1927–1932年' },
+          { group: '四国（明治〜戦前）', id: 'takamatsu', tileId: 'takamatsu', name: '高松', lat: 34.3507, lng: 134.0465, y0: '1895–1903年', y1: '1927–1931年' },
+          { group: '四国（明治〜戦前）', id: 'marugame', tileId: 'takamatsu', name: '丸亀・坂出', lat: 34.2922, lng: 133.7928, y0: '1895–1903年', y1: '1927–1931年' },
+          { group: '四国（明治〜戦前）', id: 'matsuyama', tileId: 'matsuyama', name: '松山', lat: 33.8404, lng: 132.7517, y0: '1899–1903年', y1: '1929–1931年' },
+          { group: '四国（明治〜戦前）', id: 'imabari', tileId: 'matsuyama', name: '今治', lat: 34.0653, lng: 132.9933, y0: '1899–1903年', y1: '1929–1931年' },
+          { group: '四国（明治〜戦前）', id: 'kochi', tileId: 'kochi', name: '高知', lat: 33.5668, lng: 133.5436, y0: '1902–1903年', y1: '1929–1932年' },
           /* 九州・沖縄 */
-          { group: '九州・沖縄（明治〜戦前）', id: 'fukuoka', name: '福岡', lat: 33.5897, lng: 130.4207, y0: '1900–1903年', y1: '1922–1938年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'kitakyushu', name: '北九州・小倉', lat: 33.8867, lng: 130.8825, y0: '1900–1903年', y1: '1922–1938年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'kurume', name: '久留米', lat: 33.3193, lng: 130.5015, y0: '1900–1901年', y1: '1922–1926年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'omuta', name: '大牟田', lat: 33.0303, lng: 130.4452, y0: '1901年', y1: '1922–1926年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'iizuka', name: '飯塚・筑豊', lat: 33.6458, lng: 130.6928, y0: '1900–1903年', y1: '1922–1938年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'saga', name: '佐賀', lat: 33.2643, lng: 130.2974, y0: '1900–1901年', y1: '1922–1926年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'karatsu', name: '唐津', lat: 33.4469, lng: 129.9683, y0: '1900–1901年', y1: '1922–1926年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'nagasaki', name: '長崎', lat: 32.7524, lng: 129.8705, y0: '1901年', y1: '1922–1927年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'sasebo', name: '佐世保', lat: 33.1642, lng: 129.7259, y0: '1901年', y1: '1922–1927年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'kumamoto', name: '熊本', lat: 32.7903, lng: 130.6886, y0: '1901–1904年', y1: '1922–1926年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'yatsushiro', name: '八代', lat: 32.5028, lng: 130.6203, y0: '1901–1904年', y1: '1922–1926年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'oita', name: '大分', lat: 33.2329, lng: 131.6067, y0: '1901–1904年', y1: '1925–1927年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'beppu', name: '別府', lat: 33.2794, lng: 131.4998, y0: '1901–1904年', y1: '1925–1927年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'miyazaki', name: '宮崎', lat: 31.9158, lng: 131.4320, y0: '1902–1904年', y1: '1924–1927年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'nobeoka', name: '延岡', lat: 32.5897, lng: 131.6716, y0: '1902–1904年', y1: '1924–1927年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'miyakonojo', name: '都城', lat: 31.7351, lng: 131.0749, y0: '1902年', y1: '1921–1924年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'kagoshima', name: '鹿児島', lat: 31.5838, lng: 130.5414, y0: '1902年', y1: '1921–1924年' },
-          { group: '九州・沖縄（明治〜戦前）', id: 'naha', name: '那覇・沖縄', lat: 26.2124, lng: 127.6792, y0: '1919–1921年', y1: null }
+          { group: '九州・沖縄（明治〜戦前）', id: 'fukuoka', tileId: 'fukuoka', name: '福岡', lat: 33.5897, lng: 130.4207, y0: '1900–1903年', y1: '1922–1938年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'kitakyushu', tileId: 'kitakyushu', name: '北九州・小倉', lat: 33.8867, lng: 130.8825, y0: '1900–1903年', y1: '1922–1938年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'kurume', tileId: 'fukuoka', name: '久留米', lat: 33.3193, lng: 130.5015, y0: '1900–1903年', y1: '1922–1938年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'omuta', tileId: 'kumamoto', name: '大牟田', lat: 33.0303, lng: 130.4452, y0: '1901–1904年', y1: '1922–1926年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'iizuka', tileId: 'fukuoka', name: '飯塚・筑豊', lat: 33.6458, lng: 130.6928, y0: '1900–1903年', y1: '1922–1938年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'saga', tileId: 'saga', name: '佐賀', lat: 33.2643, lng: 130.2974, y0: '1900–1901年', y1: '1922–1926年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'karatsu', tileId: 'saga', name: '唐津', lat: 33.4469, lng: 129.9683, y0: '1900–1901年', y1: '1922–1926年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'nagasaki', tileId: 'nagasaki', name: '長崎', lat: 32.7524, lng: 129.8705, y0: '1901年', y1: '1922–1927年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'sasebo', tileId: 'nagasaki', name: '佐世保', lat: 33.1642, lng: 129.7259, y0: '1901年', y1: '1922–1927年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'kumamoto', tileId: 'kumamoto', name: '熊本', lat: 32.7903, lng: 130.6886, y0: '1901–1904年', y1: '1922–1926年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'yatsushiro', tileId: 'kumamoto', name: '八代', lat: 32.5028, lng: 130.6203, y0: '1901–1904年', y1: '1922–1926年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'oita', tileId: 'oita', name: '大分', lat: 33.2329, lng: 131.6067, y0: '1901–1904年', y1: '1925–1927年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'beppu', tileId: 'oita', name: '別府', lat: 33.2794, lng: 131.4998, y0: '1901–1904年', y1: '1925–1927年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'miyazaki', tileId: 'miyazaki', name: '宮崎', lat: 31.9158, lng: 131.4320, y0: '1902–1904年', y1: '1924–1927年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'kagoshima', tileId: 'kagoshima', name: '鹿児島', lat: 31.5838, lng: 130.5414, y0: '1902年', y1: '1921–1924年' },
+          { group: '九州・沖縄（明治〜戦前）', id: 'naha', tileId: 'okinawa', name: '那覇・沖縄', lat: 26.2124, lng: 127.6792, y0: '1919–1921年', y1: null }
         ];
 
         const overlayTileConfigs = {
@@ -1983,13 +1983,15 @@
           }
         };
 
-        /* 全国79地方都市圏の明治・戦前タイルを一括登録 */
+        /* 全国地方都市圏の明治・戦前タイルを一括登録（実在する広域データセットへルーティング） */
         kjCityList.forEach(city => {
+          const dataset = city.tileId || city.id;
+          const code1 = city.code1 || '01';
           if (city.y1) {
             overlayTileConfigs[`kj_${city.id}_01`] = {
               group: city.group,
               label: `${city.name} 戦前 (${city.y1})`,
-              url: `https://ktgis.net/kjmapw/kjtilemap/${city.id}/01/{z}/{x}/{y}.png`,
+              url: `https://ktgis.net/kjmapw/kjtilemap/${dataset}/${code1}/{z}/{x}/{y}.png`,
               attribution: `<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (${city.name} ${city.y1})</a>`,
               minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
               center: [city.lat, city.lng], zoom: 13, isPrewar: true
@@ -1999,7 +2001,7 @@
             overlayTileConfigs[`kj_${city.id}_00`] = {
               group: city.group,
               label: `${city.name} 明治〜大正 (${city.y0})`,
-              url: `https://ktgis.net/kjmapw/kjtilemap/${city.id}/00/{z}/{x}/{y}.png`,
+              url: `https://ktgis.net/kjmapw/kjtilemap/${dataset}/00/{z}/{x}/{y}.png`,
               attribution: `<a href="https://ktgis.net/kjmapw/" target="_blank">今昔マップ (${city.name} ${city.y0})</a>`,
               minNativeZoom: 10, maxNativeZoom: 15, maxZoom: 19, tms: true,
               center: [city.lat, city.lng], zoom: 13, isPrewar: !city.y1
@@ -2023,6 +2025,7 @@
 
           selectEl.innerHTML = '<option value="none">重ね合わせなし</option>';
           const groups = new Map();
+          let matchCount = 0;
 
           Object.entries(overlayTileConfigs).forEach(([key, cfg]) => {
             if (kw && !cfg.label.toLowerCase().includes(kw) && !cfg.group.toLowerCase().includes(kw)) {
@@ -2032,6 +2035,7 @@
               groups.set(cfg.group, []);
             }
             groups.get(cfg.group).push({ key, label: cfg.label });
+            matchCount++;
           });
 
           groups.forEach((items, groupName) => {
@@ -2060,6 +2064,16 @@
           if (Array.from(selectEl.options).some(o => o.value === prevVal)) {
             selectEl.value = prevVal;
           }
+
+          const hintEl = document.getElementById('overlayZoomHint');
+          if (kw && hintEl) {
+            hintEl.textContent = matchCount > 0
+              ? `🔍 「${filterKeyword}」で ${matchCount} 件ヒット（右のプルダウンから選択）`
+              : `⚠️ 「${filterKeyword}」に一致する地図はありません`;
+            hintEl.style.display = 'inline';
+          } else if (!kw && typeof checkOverlayZoomNotice === 'function' && typeof map !== 'undefined') {
+            checkOverlayZoomNotice();
+          }
         }
 
         populateOverlaySelect();
@@ -2070,6 +2084,7 @@
         let activeRefVectorLayer = null;
         let localOverlayImageDataUrl = null;
         let localOverlayBounds = null;
+        let tileErrorCount = 0;
 
         function checkOverlayZoomNotice() {
           const mode = document.getElementById('overlayMapSelect').value;
@@ -2109,6 +2124,7 @@
           const subSelect = document.getElementById('subOverlayMapSelect');
           if (!subSelect) return;
           const subMode = subSelect.value;
+          const subOpacity = Number(document.getElementById('subOverlayOpacitySelect')?.value || 0.4);
           if (activeSubOverlayLayer) {
             map.removeLayer(activeSubOverlayLayer);
             activeSubOverlayLayer = null;
@@ -2116,13 +2132,31 @@
           const cfg = subOverlayConfigs[subMode];
           if (!cfg) return;
           activeSubOverlayLayer = L.tileLayer(cfg.url, {
-            opacity: 0.35,
+            opacity: subOpacity,
             zIndex: 11,
             minNativeZoom: cfg.minNativeZoom,
             maxNativeZoom: cfg.maxNativeZoom,
             maxZoom: 19,
             errorTileUrl: TRANSPARENT_TILE_URI
           }).addTo(map);
+        }
+
+        function attachTileErrorMonitor(layer) {
+          tileErrorCount = 0;
+          layer.on('tileload', () => {
+            if (tileErrorCount > 0) {
+              tileErrorCount = 0;
+              checkOverlayZoomNotice();
+            }
+          });
+          layer.on('tileerror', () => {
+            tileErrorCount++;
+            if (tileErrorCount >= 4) {
+              const hintEl = document.getElementById('overlayZoomHint');
+              hintEl.textContent = '⚠️ この地域は選択中の地図の収録範囲外か、タイルが未公開です（「📍 エリアへ移動」で中心へ移動できます）';
+              hintEl.style.display = 'inline';
+            }
+          });
         }
 
         function updateHistoricalOverlay() {
@@ -2175,6 +2209,7 @@
               tms: isTms,
               errorTileUrl: TRANSPARENT_TILE_URI
             }).addTo(map);
+            attachTileErrorMonitor(activeOverlayTileLayer);
             return;
           }
 
@@ -2189,6 +2224,7 @@
               tms: Boolean(cfg.tms),
               errorTileUrl: TRANSPARENT_TILE_URI
             }).addTo(map);
+            attachTileErrorMonitor(activeOverlayTileLayer);
             checkOverlayZoomNotice();
           }
         }
@@ -3566,6 +3602,7 @@
 
         document.getElementById('overlayMapSelect').addEventListener('change', updateHistoricalOverlay);
         document.getElementById('subOverlayMapSelect').addEventListener('change', updateSubOverlay);
+        document.getElementById('subOverlayOpacitySelect').addEventListener('change', updateSubOverlay);
 
         document.getElementById('btnAutoNearestOverlay').addEventListener('click', () => {
           const center = map.getCenter();
