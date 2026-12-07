@@ -961,7 +961,7 @@
     <div class="top-grid">
       <!-- Left: Map Panel -->
       <section class="panel map-panel">
-                <div class="panel-header">
+        <div class="panel-header">
           <h2 class="panel-title">🗺️ 路線地図エディタ</h2>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <label style="font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
@@ -979,28 +979,43 @@
               <option value="gsi_photo">ベース: 地理院 最新空中写真</option>
             </select>
           </div>
-                    <!-- 旧版地形図・時代別地図の重ね合わせバー -->
+          <!-- 旧版地形図・時代別地図の重ね合わせバー -->
           <div style="width:100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:6px; border-top:1px dashed var(--border-paper); font-size:13px;">
             <label style="font-weight:800; color:var(--ink-blue); display:inline-flex; align-items:center; gap:6px;">
               🗾 旧版地形図重ね合わせ:
               <select id="overlayMapSelect" class="form-control" style="min-height:36px; padding:3px 8px; font-size:13px; width:auto;">
                 <option value="none">重ね合わせなし</option>
-                <optgroup label="── 全国対応（地形・廃線跡判読） ──">
-                  <option value="gsi_relief">国土地理院 色別標高図 (全国・築堤/旧線跡判読)</option>
+                <optgroup label="── 全国対応（地形・廃線跡・戦後カラー写真） ──">
+                  <option value="gsi_slope">国土地理院 傾斜量図 (全国・築堤/切通/旧線跡判読)</option>
+                  <option value="gsi_relief">国土地理院 色別標高図 (全国・高低差判読)</option>
                   <option value="gsi_hillshade">国土地理院 陰影起伏図 (全国・地形陰影)</option>
+                  <option value="gsi_gazo1">国土地理院 カラー空中写真 (1974–1978年・全国網羅)</option>
                 </optgroup>
-                <optgroup label="── 戦前空中写真・迅速測図・低湿地 ──">
-                  <option value="gsi_riku1936">国土地理院 戦前空中写真 (1936–1942年・東京/大阪等)</option>
+                <optgroup label="── 明治初期広域図・戦前空中写真・迅速測図 ──">
+                  <option value="naro_200k">輯製二十万分一図: 東日本広域 明治前期 (1884–1893年)</option>
                   <option value="naro_rapid">迅速測図: 関東平野 明治前期 (1880–1886年)</option>
+                  <option value="gsi_riku1936">国土地理院 戦前空中写真 (1936–1942年・東京/大阪等)</option>
                   <option value="gsi_meiji_wetland">国土地理院 明治期の低湿地 (旧版地形図判読)</option>
                 </optgroup>
-                <optgroup label="── 首都圏・関東（今昔マップ） ──">
+                <optgroup label="── 首都圏 1:25,000 詳細版（駅構内・路面電車判読） ──">
+                  <option value="kj_tokyo25_03">首都圏[詳細2.5万] 終戦前後 (1944–1947年)</option>
+                  <option value="kj_tokyo25_02">首都圏[詳細2.5万] 昭和戦前 (1929–1932年)</option>
+                  <option value="kj_tokyo25_01">首都圏[詳細2.5万] 大正期 (1916–1921年)</option>
+                  <option value="kj_tokyo25_00">首都圏[詳細2.5万] 明治後期 (1906–1909年)</option>
+                </optgroup>
+                <optgroup label="── 首都圏・北関東（1:50,000 広域版） ──">
                   <option value="kj_tokyo_1944">首都圏 終戦前後 (1944–1954年)</option>
                   <option value="kj_tokyo_1927">首都圏 昭和戦前 (1927–1939年)</option>
                   <option value="kj_tokyo_1917">首都圏 大正期 (1917–1924年)</option>
                   <option value="kj_tokyo_1896">首都圏 明治中期 (1896–1909年)</option>
+                  <option value="kj_mito_01">水戸 昭和戦前 (1929–1934年)</option>
+                  <option value="kj_mito_00">水戸 明治期 (1905–1907年)</option>
+                  <option value="kj_utsunomiya_01">宇都宮 昭和戦前 (1929–1933年)</option>
+                  <option value="kj_utsunomiya_00">宇都宮 明治期 (1907–1909年)</option>
+                  <option value="kj_maebashi_01">前橋・高崎 昭和戦前 (1930–1934年)</option>
+                  <option value="kj_maebashi_00">前橋・高崎 明治期 (1886–1908年)</option>
                 </optgroup>
-                <optgroup label="── 京阪神・中京圏（今昔マップ） ──">
+                <optgroup label="── 京阪神・中京圏（1:50,000） ──">
                   <option value="kj_keihanshin_1947">京阪神 終戦直後 (1947–1953年)</option>
                   <option value="kj_keihanshin_1932">京阪神 昭和戦前 (1932–1935年)</option>
                   <option value="kj_keihanshin_1922">京阪神 大正期 (1922–1923年)</option>
@@ -1010,25 +1025,41 @@
                   <option value="kj_chukyo_1920">中京圏 大正期 (1920年)</option>
                   <option value="kj_chukyo_1890">中京圏 明治中期 (1890–1891年)</option>
                 </optgroup>
-                <optgroup label="── 北海道・東北（明治〜戦前） ──">
+                <optgroup label="── 北海道（明治〜戦前） ──">
                   <option value="kj_sapporo_01">札幌 昭和戦前 (1935年)</option>
                   <option value="kj_sapporo_00">札幌 明治期 (1896年)</option>
                   <option value="kj_hakodate_01">函館 大正〜戦前 (1916–1928年)</option>
                   <option value="kj_hakodate_00">函館 明治期 (1896年)</option>
                   <option value="kj_asahikawa_01">旭川 昭和戦前 (1935–1938年)</option>
                   <option value="kj_asahikawa_00">旭川 大正期 (1917–1921年)</option>
+                  <option value="kj_muroran_01">室蘭 昭和戦前 (1934年)</option>
+                  <option value="kj_muroran_00">室蘭 明治期 (1896年)</option>
+                  <option value="kj_obihiro_01">帯広 昭和戦前 (1935年)</option>
+                  <option value="kj_obihiro_00">帯広 大正期 (1920–1922年)</option>
+                  <option value="kj_kushiro_01">釧路 昭和戦前 (1936年)</option>
+                  <option value="kj_kushiro_00">釧路 大正期 (1922年)</option>
+                </optgroup>
+                <optgroup label="── 東北（明治〜戦前） ──">
                   <option value="kj_aomori_01">青森 昭和戦前 (1934–1938年)</option>
                   <option value="kj_aomori_00">青森 明治〜大正 (1912–1914年)</option>
+                  <option value="kj_hirosaki_01">弘前 昭和戦前 (1934–1938年)</option>
+                  <option value="kj_hirosaki_00">弘前 明治〜大正 (1912–1914年)</option>
+                  <option value="kj_hachinohe_01">八戸 昭和戦前 (1934–1937年)</option>
+                  <option value="kj_hachinohe_00">八戸 明治〜大正 (1912–1914年)</option>
                   <option value="kj_morioka_01">盛岡 昭和戦前 (1932–1938年)</option>
                   <option value="kj_morioka_00">盛岡 明治〜大正 (1911–1913年)</option>
                   <option value="kj_sendai_01">仙台 昭和戦前 (1928–1931年)</option>
                   <option value="kj_sendai_00">仙台 明治期 (1906–1909年)</option>
+                  <option value="kj_ishinomaki_01">石巻 昭和戦前 (1928–1931年)</option>
+                  <option value="kj_ishinomaki_00">石巻 明治期 (1907–1908年)</option>
                   <option value="kj_akita_01">秋田 昭和戦前 (1933年)</option>
                   <option value="kj_akita_00">秋田 明治〜大正 (1912年)</option>
                   <option value="kj_yamagata_01">山形 昭和戦前 (1933–1934年)</option>
                   <option value="kj_yamagata_00">山形 明治〜大正 (1911–1914年)</option>
                   <option value="kj_koriyama_01">郡山・福島 昭和戦前 (1931–1936年)</option>
                   <option value="kj_koriyama_00">郡山・福島 明治期 (1908–1911年)</option>
+                  <option value="kj_iwaki_01">いわき 昭和戦前 (1931–1935年)</option>
+                  <option value="kj_iwaki_00">いわき 明治期 (1908年)</option>
                 </optgroup>
                 <optgroup label="── 甲信越・北陸・東海（明治〜戦前） ──">
                   <option value="kj_niigata_01">新潟 昭和戦前 (1928–1931年)</option>
@@ -1045,12 +1076,16 @@
                   <option value="kj_nagano_00">長野 明治期 (1910–1912年)</option>
                   <option value="kj_matsumoto_01">松本 昭和戦前 (1930–1933年)</option>
                   <option value="kj_matsumoto_00">松本 明治期 (1910–1912年)</option>
+                  <option value="kj_numazu_01">沼津・三島 昭和戦前 (1927–1938年)</option>
+                  <option value="kj_numazu_00">沼津・三島 明治期 (1887–1896年)</option>
                   <option value="kj_shizuoka_01">静岡 大正〜戦前 (1915–1938年)</option>
                   <option value="kj_shizuoka_00">静岡 明治期 (1888–1896年)</option>
                   <option value="kj_hamamatsu_01">浜松 大正〜戦前 (1916–1931年)</option>
                   <option value="kj_hamamatsu_00">浜松 明治期 (1889–1890年)</option>
                 </optgroup>
                 <optgroup label="── 近畿周辺・中国・四国（明治〜戦前） ──">
+                  <option value="kj_himeji_01">姫路 大正〜戦前 (1923–1932年)</option>
+                  <option value="kj_himeji_00">姫路 明治期 (1894–1896年)</option>
                   <option value="kj_wakayama_01">和歌山 大正〜戦前 (1922–1932年)</option>
                   <option value="kj_wakayama_00">和歌山 明治期 (1894–1910年)</option>
                   <option value="kj_tottori_01">鳥取 昭和戦前 (1931年)</option>
@@ -1059,8 +1094,14 @@
                   <option value="kj_matsue_00">松江 明治期 (1898–1899年)</option>
                   <option value="kj_okayama_01">岡山 昭和戦前 (1926–1931年)</option>
                   <option value="kj_okayama_00">岡山 明治期 (1895–1900年)</option>
+                  <option value="kj_fukuyama_01">福山・尾道 昭和戦前 (1926–1931年)</option>
+                  <option value="kj_fukuyama_00">福山・尾道 明治期 (1897–1899年)</option>
                   <option value="kj_hiroshima_01">広島 大正〜戦前 (1925–1939年)</option>
                   <option value="kj_hiroshima_00">広島 明治期 (1898–1901年)</option>
+                  <option value="kj_yamaguchi_01">山口 昭和戦前 (1929–1933年)</option>
+                  <option value="kj_yamaguchi_00">山口 明治期 (1899–1900年)</option>
+                  <option value="kj_ube_01">宇部 昭和戦前 (1929–1933年)</option>
+                  <option value="kj_ube_00">宇部 明治期 (1900年)</option>
                   <option value="kj_shimonoseki_01">下関・門司 大正〜戦前 (1922–1938年)</option>
                   <option value="kj_shimonoseki_00">下関・門司 明治期 (1900年)</option>
                   <option value="kj_tokushima_01">徳島 昭和戦前 (1927–1932年)</option>
@@ -1075,14 +1116,28 @@
                 <optgroup label="── 九州・沖縄（明治〜戦前） ──">
                   <option value="kj_fukuoka_01">福岡・北九州 大正〜戦前 (1922–1938年)</option>
                   <option value="kj_fukuoka_00">福岡・北九州 明治期 (1900–1903年)</option>
+                  <option value="kj_kurume_01">久留米 大正〜戦前 (1922–1926年)</option>
+                  <option value="kj_kurume_00">久留米 明治期 (1900–1901年)</option>
+                  <option value="kj_omuta_01">大牟田 大正〜戦前 (1922–1926年)</option>
+                  <option value="kj_omuta_00">大牟田 明治期 (1901年)</option>
+                  <option value="kj_saga_01">佐賀 大正〜戦前 (1922–1926年)</option>
+                  <option value="kj_saga_00">佐賀 明治期 (1900–1901年)</option>
+                  <option value="kj_sasebo_01">佐世保 大正〜戦前 (1922–1927年)</option>
+                  <option value="kj_sasebo_00">佐世保 明治期 (1901年)</option>
                   <option value="kj_nagasaki_01">長崎 大正〜戦前 (1922–1927年)</option>
                   <option value="kj_nagasaki_00">長崎 明治期 (1901年)</option>
                   <option value="kj_kumamoto_01">熊本 大正期 (1922–1926年)</option>
                   <option value="kj_kumamoto_00">熊本 明治期 (1901–1904年)</option>
                   <option value="kj_oita_01">大分 大正〜戦前 (1925–1927年)</option>
                   <option value="kj_oita_00">大分 明治期 (1901–1904年)</option>
+                  <option value="kj_beppu_01">別府 大正〜戦前 (1925–1927年)</option>
+                  <option value="kj_beppu_00">別府 明治期 (1901–1904年)</option>
+                  <option value="kj_nobeoka_01">延岡 大正〜戦前 (1924–1927年)</option>
+                  <option value="kj_nobeoka_00">延岡 明治期 (1902–1904年)</option>
                   <option value="kj_miyazaki_01">宮崎 大正〜戦前 (1924–1927年)</option>
                   <option value="kj_miyazaki_00">宮崎 明治期 (1902–1904年)</option>
+                  <option value="kj_miyakonojo_01">都城 大正〜戦前 (1921–1924年)</option>
+                  <option value="kj_miyakonojo_00">都城 明治期 (1902年)</option>
                   <option value="kj_kagoshima_01">鹿児島 大正期 (1921–1924年)</option>
                   <option value="kj_kagoshima_00">鹿児島 明治期 (1902年)</option>
                   <option value="kj_naha_00">那覇・沖縄 大正期 (1919–1921年)</option>
@@ -1091,8 +1146,9 @@
                   <option value="gsi_usa1945">国土地理院 空中写真 (1945–1950年)</option>
                   <option value="gsi_old1961">国土地理院 空中写真 (1961–1969年)</option>
                 </optgroup>
-                <optgroup label="── 地方・任意の旧版地形図を重ねる ──">
+                <optgroup label="── 外部画像・参考データ・任意タイル ──">
                   <option value="local_image">🖼️ 手元の旧版地形図画像 (JPG/PNG) を重ねる</option>
+                  <option value="ref_vector">📐 参考GeoJSON / KML / GPX を重ねる</option>
                   <option value="custom_xyz">🌐 任意タイルURL指定 (XYZ / TMS)</option>
                 </optgroup>
               </select>
@@ -1123,6 +1179,17 @@
               <a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener" style="font-size:12px; color:var(--ink-blue); font-weight:700; margin-left:auto;">
                 🔗 国土地理院地図を開く
               </a>
+            </div>
+
+            <!-- 参考GeoJSON / KML / GPX オーバーレイパネル -->
+            <div id="refVectorOverlayBox" style="display:none; align-items:center; gap:6px; flex-wrap:wrap; width:100%; padding-top:4px;">
+              <label class="btn btn-sm btn-primary" style="min-height:34px; padding:3px 10px;">
+                📐 GeoJSON / KML / GPX 読込
+                <input type="file" id="refVectorFileInput" accept=".geojson,.json,.kml,.gpx" hidden />
+              </label>
+              <button type="button" class="btn btn-sm" id="btnZoomRefVector" style="min-height:32px; padding:2px 8px;">📍 読込範囲へ移動</button>
+              <button type="button" class="btn btn-sm btn-danger" id="btnClearRefVector" style="min-height:32px; padding:2px 8px;">クリア</button>
+              <span id="refVectorStatusText" style="font-size:12px; color:var(--ink-muted); font-weight:700;">未読込</span>
             </div>
 
             <!-- 任意タイルURL指定ボックス -->
