@@ -65,45 +65,41 @@
       line-height: 1.55;
     }
 
-    /* Notebook Cover Header */
+        /* Notebook Cover Header（スリム版） */
     .app-header {
       background: linear-gradient(180deg, #47382c 0%, var(--notebook-cover) 100%);
       color: #fcf9f2;
-      padding: 14px 20px;
+      padding: 7px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 4px solid #8c6d46;
-      box-shadow: 0 4px 14px rgba(43, 35, 29, 0.25);
+      gap: 8px;
+      border-bottom: 3px solid #8c6d46;
+      box-shadow: 0 2px 8px rgba(43, 35, 29, 0.2);
     }
 
     .app-title-wrap {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .app-title {
-      font-size: 19px;
+      font-size: 15px;
       font-weight: 800;
       margin: 0;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: #fdfaf3;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
 
     .app-badge {
       background: rgba(252, 249, 242, 0.14);
       color: var(--notebook-gold);
       border: 1px solid rgba(230, 199, 140, 0.45);
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 11px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
     }
@@ -112,9 +108,18 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
     }
 
+    /* ヘッダー内のボタンだけをコンパクト化 */
+    .header-actions .btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      border-width: 1.5px;
+      border-radius: 6px;
+    }
+    
     /* Large, Tactile Buttons */
     .btn {
       display: inline-flex;
@@ -918,10 +923,10 @@
         🔗 N05データ読込
         <input type="file" id="inputN05File" accept=".geojson,.json" hidden />
       </label>
-      <button type="button" class="btn btn-cover" id="btnValidateAll">
+            <button type="button" class="btn btn-cover" id="btnValidateAll">
         ✅ データ検証 (<span id="headerErrorBadge">0</span>)
       </button>
-      <button type="button" class="btn btn-success btn-lg" id="btnExportGeoJSON">
+      <button type="button" class="btn btn-success" id="btnExportGeoJSON">
         💾 GeoJSON書き出し
       </button>
     </div>
@@ -956,26 +961,49 @@
     <div class="top-grid">
       <!-- Left: Map Panel -->
       <section class="panel map-panel">
-        <div class="panel-header">
+                <div class="panel-header">
           <h2 class="panel-title">🗺️ 路線地図エディタ</h2>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <label style="font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:5px;">
+            <label style="font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
               表示年:
-              <select id="mapYearMode" class="form-control" style="min-height:38px; padding:4px 8px; font-size:13px; width:auto;">
+              <select id="mapYearMode" class="form-control" style="min-height:36px; padding:3px 8px; font-size:13px; width:auto;">
                 <option value="all">全年表示</option>
                 <option value="year">指定年のみ</option>
               </select>
             </label>
-            <input type="number" id="mapFilterYear" class="form-control" min="1872" max="1949" value="1920" style="width:82px; min-height:38px; padding:4px 8px; font-size:13px;" disabled />
-            <select id="baseMapSelect" class="form-control" style="min-height:38px; padding:4px 8px; font-size:13px; width:auto;" title="背景地図切替">
-              <option value="gsi_pale">地理院 淡色地図</option>
-              <option value="gsi_std">地理院 標準地図</option>
-              <option value="osm">OpenStreetMap</option>
-              <option value="gsi_photo">地理院 空中写真</option>
+            <input type="number" id="mapFilterYear" class="form-control" min="1872" max="1949" value="1920" style="width:78px; min-height:36px; padding:3px 8px; font-size:13px;" disabled />
+            <select id="baseMapSelect" class="form-control" style="min-height:36px; padding:3px 8px; font-size:13px; width:auto;" title="ベース地図">
+              <option value="gsi_pale">ベース: 地理院 淡色地図</option>
+              <option value="gsi_std">ベース: 地理院 標準地図</option>
+              <option value="osm">ベース: OpenStreetMap</option>
+              <option value="gsi_photo">ベース: 地理院 最新空中写真</option>
             </select>
           </div>
+          <!-- 旧版地形図・時代別地図の重ね合わせバー -->
+          <div style="width:100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding-top:6px; border-top:1px dashed var(--border-paper); font-size:13px;">
+            <label style="font-weight:800; color:var(--ink-blue); display:inline-flex; align-items:center; gap:6px;">
+              🗾 旧版地形図重ね合わせ:
+              <select id="overlayMapSelect" class="form-control" style="min-height:36px; padding:3px 8px; font-size:13px; width:auto;">
+                <option value="none">重ね合わせなし</option>
+                <option value="gsi_usa1945">国土地理院 空中写真 (1945–1950年)</option>
+                <option value="gsi_old1961">国土地理院 空中写真 (1961–1969年)</option>
+                <option value="gsi_meiji_wetland">国土地理院 明治期の低湿地 (旧版地形図)</option>
+                <option value="naro_rapid">歴史的農業環境 迅速測図 (関東・明治前期)</option>
+                <option value="custom_xyz">任意XYZタイルURL指定 (今昔マップ等)</option>
+              </select>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700;">
+              透過度:
+              <input type="range" id="overlayOpacityRange" min="0" max="100" value="70" style="width:100px; cursor:pointer;" />
+              <span id="overlayOpacityLabel" style="min-width:36px;">70%</span>
+            </label>
+            <div id="customOverlayBox" style="display:none; align-items:center; gap:6px; flex:1; min-width:240px;">
+              <input type="text" id="customOverlayUrlInput" class="form-control mono" style="min-height:34px; padding:3px 8px; font-size:12px;" placeholder="https://example.com/tiles/{z}/{x}/{y}.png" />
+              <button type="button" class="btn btn-sm btn-primary" id="btnApplyCustomOverlay" style="min-height:34px; padding:3px 10px;">適用</button>
+            </div>
+          </div>
         </div>
-
+        
         <!-- Drawing & Editing Toolbar -->
         <div class="map-toolbar">
           <div class="toolbar-group">
@@ -1637,6 +1665,71 @@
             maxZoom: 18
           })
         };
+        
+                const overlayTileConfigs = {
+          gsi_usa1945: {
+            url: 'https://cyberjapandata.gsi.go.jp/xyz/ort_USA10/{z}/{x}/{y}.png',
+            attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 (1945-1950年)</a>',
+            maxNativeZoom: 17,
+            maxZoom: 19
+          },
+          gsi_old1961: {
+            url: 'https://cyberjapandata.gsi.go.jp/xyz/ort_old10/{z}/{x}/{y}.png',
+            attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 (1961-1969年)</a>',
+            maxNativeZoom: 17,
+            maxZoom: 19
+          },
+          gsi_meiji_wetland: {
+            url: 'https://cyberjapandata.gsi.go.jp/xyz/meiji_teishitchi/{z}/{x}/{y}.png',
+            attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 明治期の低湿地</a>',
+            maxNativeZoom: 16,
+            maxZoom: 19
+          },
+          naro_rapid: {
+            url: 'https://habs.rad.naro.go.jp/spatial/rapid/{z}/{x}/{y}.png',
+            attribution: '<a href="https://habs.rad.naro.go.jp/" target="_blank">農研機構 歴史的農業環境閲覧システム</a>',
+            maxNativeZoom: 16,
+            maxZoom: 19
+          }
+        };
+
+        let activeOverlayTileLayer = null;
+
+        function updateHistoricalOverlay() {
+          const mode = document.getElementById('overlayMapSelect').value;
+          const opacity = Number(document.getElementById('overlayOpacityRange').value) / 100;
+          const customBox = document.getElementById('customOverlayBox');
+
+          if (activeOverlayTileLayer) {
+            map.removeLayer(activeOverlayTileLayer);
+            activeOverlayTileLayer = null;
+          }
+
+          customBox.style.display = mode === 'custom_xyz' ? 'inline-flex' : 'none';
+          if (mode === 'none') return;
+
+          if (mode === 'custom_xyz') {
+            const customUrl = document.getElementById('customOverlayUrlInput').value.trim();
+            if (!customUrl) return;
+            activeOverlayTileLayer = L.tileLayer(customUrl, {
+              opacity: opacity,
+              zIndex: 10,
+              maxZoom: 19
+            }).addTo(map);
+            return;
+          }
+
+          const cfg = overlayTileConfigs[mode];
+          if (cfg) {
+            activeOverlayTileLayer = L.tileLayer(cfg.url, {
+              attribution: cfg.attribution,
+              opacity: opacity,
+              zIndex: 10,
+              maxNativeZoom: cfg.maxNativeZoom,
+              maxZoom: cfg.maxZoom
+            }).addTo(map);
+          }
+        }
 
         const map = L.map('map', {
           center: [35.6812, 139.7671], // 東京駅付近
@@ -3004,6 +3097,21 @@
           if (baseLayers[selected]) {
             baseLayers[selected].addTo(map);
           }
+        });
+        
+                document.getElementById('overlayMapSelect').addEventListener('change', updateHistoricalOverlay);
+
+        document.getElementById('overlayOpacityRange').addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          document.getElementById('overlayOpacityLabel').textContent = `${val}%`;
+          if (activeOverlayTileLayer) {
+            activeOverlayTileLayer.setOpacity(val / 100);
+          }
+        });
+
+        document.getElementById('btnApplyCustomOverlay').addEventListener('click', () => {
+          updateHistoricalOverlay();
+          showToast('カスタム旧版地形図タイルを重ね合わせました', 'info');
         });
 
         document.getElementById('mapYearMode').addEventListener('change', (e) => {
